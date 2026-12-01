@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from . import config as configuracao
 from .dependencias import Estado, obter_estado
 from .erros import registrar_handlers
-from .rotas import auth, cache, carrinho, questoes
+from .rotas import auth, cache, carrinho, midia, questoes
 from .seguranca.kerberos import ProvedorTokenKerberos
 from .seguranca.ldap import AutenticadorLDAP
 from .seguranca.sessoes import GerenciadorSessoes
@@ -123,8 +123,8 @@ def criar_app(estado: Estado | None = None, cfg: configuracao.Config | None = No
         resultado["autenticacao_elasticsearch"] = est.cfg.es_auth
         return resultado
 
-    for r in (auth.router, questoes.router, carrinho.router, cache.router):
-        app.include_router(r)
+    for r in (auth.router, questoes.router, carrinho.router, cache.router, midia.router):
+         app.include_router(r)
     return app
 
 
