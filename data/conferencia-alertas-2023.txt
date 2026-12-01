@@ -1,0 +1,115 @@
+==========================================================================================
+TIPO: FG - discursiva
+QUESTAO: 1
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 2, 'pagina_fim': 3}
+GABARITO: None
+==========================================================================================
+
+Na publicação Síntese de Indicadores Sociais, divulgada pelo Insti tuto Brasileiro de Geografi a e Estatí sti ca (IBGE) em 2022, é sistemati zado um conjunto de informações sobre a realidade social brasileira. Os indicadores ilustram a heterogeneidade da sociedade sob a perspecti va das desigualdades sociais e, de modo geral, demonstram que todas as Grandes Regiões do Brasil registraram aumento da extrema pobreza em 2021. Pelos critérios do Banco Mundial, cerca de 29,4% da população do Brasil estavam em situação de pobreza e 8,4%, de extrema pobreza, sendo esses os maiores percentuais de ambos os grupos desde o início da série, em 2012. O índice de Gini, indicador que permite analisar o nível de igualdade ou desigualdade de uma região ou de um país, teve seu valor elevado e ati ngiu o segundo maior patamar da série. Com esses resultados, o Brasil permanece entre os países mais desiguais do mundo. Além disso, a urbanização desigual e acelerada resultou na expansão e no agravamento de diversos problemas socioambientais. São evidentes as desigualdades territoriais no acesso a áreas com infraestrutura adequada nas cidades brasileiras. É na periferia, marcada pela estrati fi cação e segregação socioespacial, que se consolida a exclusão da população vulnerabilizada socioeconomicamente. Disponível em: htt ps://agenciadenoti cias.ibge.gov.br/agencia-noti cias/2012-agencia-de-noti cias/noti cias/ 35687-em-2021-pobreza-tem-aumento-recorde-e-ati nge-62-5-milhoes-de-pessoas-maior-nivel-desde-2012. Acesso em: 9 jun. 2023 (adaptado). A parti r das ideias apresentadas no texto, faça o que se pede nos itens a seguir. a) Explique a relação entre o perfi l da população brasileira ati ngida pelas desigualdades sociais nas cidades e os fenômenos de risco socioambiental. (valor: 5,0 pontos) b) Apresente duas propostas que possam ser desenvolvidas em bairros periféricos com condições habitacionais precárias, de forma a serem minimizados os riscos socioambientais, e que envolvam ação governamental e parti cipação da comunidade. (valor: 5,0 pontos) RASCUNHO 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 22 EngenharMia AdTeÉ CRoIAmputação *R08202*333** LOGO VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2VALIDINEP
+
+
+==========================================================================================
+TIPO: FG - objetiva
+QUESTAO: 3
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 5, 'pagina_fim': 6}
+GABARITO: B
+==========================================================================================
+
+Estudos realizados em 2021 pelo Fundo das Nações Unidas para a Infância (Unicef), em parceria com a Organização Mundial da Saúde (OMS), mostraram que, no Brasil, houve uma queda brusca da taxa de vacinação infanti l nos últi mos anos: entre 2017 e 2021, a taxa caiu de 93,1% para 71,49%, considerando-se crianças com menos de um ano de idade. Essa redução da cobertura vacinal deixa a população infanti l muito vulnerável e exposta a doenças que já estavam prati camente erradicadas, tal como o sarampo, que em 2018 voltou a ser uma preocupação para os brasileiros. Além do sarampo, corre-se o risco de outras doenças voltarem a acometer as crianças, como a poliomielite, a meningite, a rubéola e a dift eria. O gráfi co a seguir mostra as taxas de vacinação infanti l, em crianças menores de um ano de idade, no período de 2017 a 2021. Percentual de vacinação Meta de Imunizante vacinação em crianças menores de 1 ano BCG 90% Tríplice Viral D1 95% Tríplice Viral D2 95% Tetraviral (SRC+VZ) 95% Poliomielite 95% Febre Amarela 95% Hepa�te A 95% 89,79 27,99 16,29 21,39 45,98 42,68 42,48 76,68 20,58 96,28 91,48 49,87 55,18 75,97 98,67 50,67 20,57 49,27 30,47 49,07 39,56 31,76 14,26 28,26 05,46 05,95 02,75 65,55 26,94 73,74 44,53 42,43 62,33 07,5 17,02 2017 2018 2019 2020 2021 Disponível em: htt ps://portal.fi ocruz.br/noti cia/vacinacao-infanti l-sofre-queda-brusca-no-brasil. Acesso em: 23 de jun. 2023 (adaptado). Considerando as informações apresentadas no texto e no gráfi co, assinale a opção correta.
+O percentual de vacinação com o imunizante da poliomielite se manteve constante na maior parte do período de 2017 a 2021.
+A baixa cobertura vacinal de crianças menores de um ano de idade é um dos indicadores de baixo desempenho das políti cas públicas de atenção primária em saúde.
+A cobertura vacinal de crianças menores de um ano de idade foi muito variável, com alto índice vacinal da BCG e média cobertura da vacina tetraviral, no período de 2017 a 2021.
+O aumento da taxa de vacinação infanti l contra a febre amarela em 2021, em comparação com o índice registrado em 2017, revela que as campanhas de conscienti zação da população foram bem-sucedidas quanto ao alcance da meta de vacinação contra essa enfermidade.
+A pandemia de Covid-19, ao ampliar a conscienti zação da população sobre a necessidade de manter alto índice vacinal para evitar o reaparecimento de doenças infectocontagiosas, contribuiu para o aumento da cobertura vacinal contra outras doenças, conforme indicado no gráfi co. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 EngenharMia AdTeÉ CRoIAmputação 55 **6R*0820236* LOGO VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDIN3P2VALIDINEP
+
+
+==========================================================================================
+TIPO: FG - objetiva
+QUESTAO: 4
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 6, 'pagina_fim': 7}
+GABARITO: A
+==========================================================================================
+
+T EXTO 1 A Inteligência Arti fi cial (IA) generati va é capaz de criar novos dados, únicos, que possibilitam aprender por conta própria, indo além do que a tecnologia tradicional proporciona, visto que esta precisa de intervenção humana. Um exemplo da IA generati va é o ChatGPT, que pode gerar imagens, músicas e textos completamente novos. Entre outras coisas, por meio da IA generati va, é possível elaborar modelos de previsão de testes clínicos, realizar a identi fi cação de padrões em exames médicos e, ainda, auxiliar no diagnósti co de doenças. Disponível em: htt ps://olhardigital.com.br/2023/07/12/internet-e-redes-sociais/ inteligencia-arti fi cial-generati va-o-que-e- como-funciona-e-onde-usar/. Acesso em: 2 ago. 2023 (adaptado). T EXTO 2 Acredita-se que a tecnologia de IA generati va será disrupti va e, portanto, capaz de alterar drasti camente a maneira como o ser humano se relaciona com as máquinas. O uso da IA generati va pode causar importante revolução no segmento de produção de conteúdo. Muitas dessas consequências poderão ser maléfi cas para diversos setores da sociedade. Além do mau uso dessa tecnologia e das questões éti cas, avalia-se que ela pode agravar a desigualdade econômico-social, tanto entre nações quanto entre indivíduos da mesma nação. Disponível em: htt ps://canaltech.com.br/inteligencia-arti fi cial/o-que-e-ia-generati va/. Acesso em: 2 ago. 2023 (adaptado). Considerando os textos apresentados, é correto afi rmar que a IA generati va
+proporciona novos recursos de linguagem que geram tecnologias capazes de realizar interações próprias dos seres humanos.
+restringe o aprendizado ao que é legalmente estabelecido e úti l ao ser humano, o que facilita seu modo de agir no mundo do conhecimento e do trabalho.
+promove a igualdade econômico-social ao substi tuir o ser humano no exercício de profi ssões cujas ati vidades sejam repeti ti vas e exijam pouco conhecimento.
+gera pouco impacto socioeconômico em países com elevado desenvolvimento tecnológico, pois, neles, os processos de criação e inovação já estão bem consolidados.
+esti mula o desenvolvimento intelectual dos seres humanos, uma vez que ela assume parte do conhecimento, resolvendo problemas antes delegados apenas a especialistas. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 66 EngenharMia AdTeÉ CRoIAmputação *R08202*377** LOGO VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2VALIDINEP
+
+
+==========================================================================================
+TIPO: FG - objetiva
+QUESTAO: 5
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 7, 'pagina_fim': 8}
+GABARITO: E
+==========================================================================================
+
+Os seguintes ícones foram uti lizados em um estudo realizado por um grupo de trabalho de monitoramento da relação das mulheres com a mobilidade urbana na cidade de São Paulo. Na pesquisa, perguntou-se às mulheres como elas se senti am nas situações representadas por tais imagens. As respostas relati vas a cada ti po de mobilidade urbana são apresentadas a seguir. Atenta Cansada Desconfortável Insegura Insegura Ansiosa Péssima Ando a pé Pego o ônibus Atenta aos assédios Não ando Observada Desconfiada Livre Ando de bicicleta Ando de Metrô Um pouco mais segura Nem fico, tenho medo Em pânico Passo correndo Apertada Frequento o Em alerta Ando de trem espaço público Coleti vo Fórum Regional das Mulheres da Zona Norte, Rede MÁS, Sampapé! (2018). Relatório de Análises, Resultados e Recomendações. Projeto Mulheres Caminhantes! Auditoria de Segurança de Gênero e Caminhabilidade Terminal Santana, São Paulo, SP (adaptado). Considerando o estudo apresentado e relacionando o trabalho de monitoramento social das necessidades de mulheres no contexto urbano aos pressupostos do direito à cidade, avalie as afi rmações a seguir. I. A predominância de comentários negati vos indica o medo generalizado que as mulheres sentem ao se deslocarem ati vamente pela cidade, inclusive quanto à percepção de seu corpo no espaço urbano. II. Os comentários negati vos sobre os modos coleti vos de transporte estão relacionados à lotação nesses meios e a situações de assédio, tendo sido o metrô avaliado como um espaço um pouco mais seguro para as mulheres, em comparação com outras formas de mobilidade. III. Os comentários negati vos refl etem a percepção das mulheres quanto ao perigo a que se expõem e sugerem que o medo relacionado à vulnerabilidade de gênero aponta para uma geografi a parti cular nas cidades, em que os meios de transporte afetam os movimentos roti neiros das mulheres no espaço urbano. É correto o que se afi rma em
+I, apenas.
+III, apenas.
+I e II, apenas.
+II e III, apenas.
+I, II e III. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 EngenharMia AdTeÉ CRoIAmputação 77 **8R*0820238* LOGO VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDIN3P2VALIDINEP
+
+
+==========================================================================================
+TIPO: FG - objetiva
+QUESTAO: 9
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 11, 'pagina_fim': 12}
+GABARITO: E
+==========================================================================================
+
+A sociedade do século XXI não é mais uma sociedade disciplinar, mas, sim, uma sociedade do desempenho. Os seus habitantes também não se chamam mais sujeitos de obediência, mas, sim, sujeitos de desempenho e produção. São empresários de si mesmos. BYUNG-CHUL HAN. S ociedade do Cansaço . Petrópolis: Vozes, 2015 (adaptado). Considerando o texto apresentado, avalie as afi rmações a seguir. I. Os recursos tecnológicos, como noti fi cações de mensagens em tempo real e controle da velocidade de áudio em redes de mensagens, são fatores que podem contribuir para a precarização das relações de trabalho na sociedade contemporânea. II. As medidas pessoais de proteção à saúde mental e de promoção da qualidade de vida incluem a desati vação de aplicati vos e mecanismos de noti fi cações instantâneas, bem como a fi xação de horários para uso profi ssional e uso recreati vo das tecnologias digitais. III. As medidas públicas de prevenção das doenças e dos danos sociais associados ao uso excessivo dos recursos tecnológicos de comunicação envolvem estímulos ao letramento digital, à alfabetização midiática e à regulamentação do uso de plataformas digitais no ambiente de trabalho. É correto o que se afi rma em
+I, apenas.
+III, apenas.
+I e II, apenas.
+II e III, apenas.
+I, II e III. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 EngenharMia AdTeÉ CRoIAmputação 1111 VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDIN3P2VALIDINEP COMPONENTE ESPECÍFICO
+
+
+==========================================================================================
+TIPO: CE - objetiva
+QUESTAO: 14
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 18, 'pagina_fim': 19}
+GABARITO: E
+==========================================================================================
+
+Uma lista pode ser dividida em duas partes: o primeiro elemento (a cabeça da lista) e os demais elementos (sua cauda). Por exemplo, em uma lista de inteiros , a cabeça dessa [1, 2, 3, 4] lista é o valor inteiro , enquanto sua cauda é a lista de inteiros . Uma lista vazia é 1 [2, 3, 4] representada por . [] O código a seguir define duas funções descritas em uma linguagem de programação funcional que manipulam listas de inteiros. A função recebe uma lista de inteiros e produz uma nova lista de enade inteiros. A função é chamada pela função e possui dois parâmetros: um número auxiliar enade inteiro e uma lista de inteiros. Essa função produz uma lista de inteiros. enade :: [Int] -> [Int] enade [] = [] enade (cabeca:cauda) = auxiliar cabeca (enade cauda) auxiliar :: Int -> [Int] -> [Int] auxiliar x [] = [x] auxiliar x (cabeca:cauda) | (x `mod` 2 == 0) = x:cabeca:cauda | otherwise = cabeca:auxiliar x cauda Considerando o código apresentado, é correto afirmar que se a função for executada recebendo enade como parâmetro de entrada a lista , o resultado será [1, 2, 3, 4, 5, 6, 7, 8]
+[].
+[2, 4, 6, 8].
+[1, 2, 3, 4, 5, 6, 7, 8].
+[2, 4, 6, 8, 1, 3, 5, 7].
+[2, 4, 6, 8, 7, 5, 3, 1]. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 18 Engenharia de Computação VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2VALIDINEP
+
+
+==========================================================================================
+TIPO: CE - objetiva
+QUESTAO: 23
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 26, 'pagina_fim': 27}
+GABARITO: A
+==========================================================================================
+
+As figuras a seguir representam dois circuitos que possuem a finalidade de construção de filtros para sinais analógicos. 180pF 1,8kW v (t) in + v (t) o 100pF v (t) 18kW v (t) – in o 10kW – + Figura 1 Figura 2 Considerando que os amplificadores operacionais apresentados são ideais, avalie as afirmações a seguir. I. Existe uma faixa de frequências na qual a impedância de entrada do circuito da Figura 1 é inferior à do circuito da Figura 2. II. Ambos os circuitos realizam a função de filtro passa-baixa de primeira ordem. III. A frequência de corte de ambos os filtros é igual. É correto o que se afirma em
+I, apenas.
+II, apenas.
+I e III, apenas.
+II e III, apenas.
+I, II e III. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 26 Engenharia de Computação VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2VALIDINEP
+
+
+==========================================================================================
+TIPO: CE - objetiva
+QUESTAO: 34
+ORIGEM: {'pdf': '2023_engenharia_computacao_prova.pdf', 'pagina_inicio': 36, 'pagina_fim': 37}
+GABARITO: C
+==========================================================================================
+
+Cada roteador em redes de computadores precisa implementar alguma estratégia de enfileiramento para controlar como os pacotes são armazenados em buffer enquanto esperam para serem transmitidos, independentemente do mecanismo de alocação de recursos. O algoritmo de enfileiramento aloca tanto largura de banda, ao transmitir pacotes, quanto espaço de buffer, ao decidir quais pacotes são descartados. PETERSON, L. L.; DAVIE, B. S. Redes de Computadores: uma abordagem de sistemas. Rio de Janeiro: Elsevier, 2013 (adaptado). Considerando as informações apresentadas, avalie as afirmações a seguir. I. O algoritmo FIFO (First-In, First-Out) é adequado para situações em que o tráfego de dados com rajadas de longa duração provoca descarte de pacotes. II. O algoritmo de enfileiramento justo ponderado (WFQ, do inglês Weighted Fair Queuing) permite definir um peso para cada fila, definindo quantos bits são transmitidos sempre que o roteador atender a uma determinada fila. III. O algoritmo de enfileiramento por prioridade (PQ, do inglês Priority Queuing) evita que uma fila de menor prioridade fique indefinidamente sem ser atendida (starvation), utilizando o algoritmo Round-Robin para servir a todas as filas. IV. Os roteadores que implementam o algoritmo de detecção antecipada aleatória (RED, do inglês Random Early Detection) mantêm a média acumulada do tamanho de suas filas e, quando esse tamanho ultrapassa, em algum enlace, um determinado limiar, uma fração dos pacotes é descartada aleatoriamente. É correto apenas o que se afirma em
+I e III.
+I e IV.
+II e IV.
+I, II e III.
+II, III e IV. VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023VALIDINEP2023 36 Engenharia de Computação VALIDINEP2023VALIDINEP2023VALIDIN3P2023VALIDINEP2023VALIDINEP2VALIDINEP
+
+

@@ -25,3 +25,8 @@ node_modules/
 .idea/
 .vscode/
 .env
+# backups e artefatos locais
+*.bak*
+*_backup.py
+*.backup-*
+data/*.png

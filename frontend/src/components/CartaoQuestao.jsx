@@ -1,14 +1,37 @@
+﻿
+import api from '../services/api'
 
 function CartaoQuestao({ questao }) {
-  const enunciado =
-    questao.enunciado ||
-    questao.texto_base ||
-    questao.texto_bruto ||
-    'Enunciado não disponível.'
+  const textoBase = questao.texto_base?.trim() || ''
+  const enunciadoOriginal = questao.enunciado?.trim() || ''
+  const textoBruto = questao.texto_bruto?.trim() || ''
+
+  const textoApoio = textoBase &&
+    enunciadoOriginal &&
+    enunciadoOriginal.includes(textoBase)
+      ? ''
+      : textoBase
+
+  const enunciado = enunciadoOriginal ||
+    (!textoApoio ? textoBruto : '')
 
   const alternativas = Array.isArray(questao.alternativas)
     ? questao.alternativas
     : []
+
+  const midias = Array.isArray(questao.midia)
+    ? questao.midia
+    : []
+
+  function obterUrlImagem(caminho) {
+    const nomeArquivo = caminho?.split(/[\\/]/).pop()
+
+    if (!nomeArquivo || ![2023, 2024].includes(Number(questao.ano))) {
+      return null
+    }
+
+    return `${api.defaults.baseURL}/api/midia/${questao.ano}/${encodeURIComponent(nomeArquivo)}`
+  }
 
   return (
     <article className="questao-card">
@@ -20,26 +43,82 @@ function CartaoQuestao({ questao }) {
           <h2>{questao.area || 'Área não informada'}</h2>
         </div>
 
-        <span className="questao-ano">{questao.ano || 2024}</span>
+        <span className="questao-ano">{questao.ano || '—'}</span>
       </div>
 
       <div className="questao-informacoes">
         <span>{questao.tipo_prova || 'Prova não informada'}</span>
         <span>{questao.tipo_questao || 'Tipo não informado'}</span>
-        {questao.anulada && <span className="questao-anulada">Anulada</span>}
+        {questao.anulada && (
+          <span className="questao-anulada">Anulada</span>
+        )}
       </div>
 
-      <p className="questao-enunciado">{enunciado}</p>
+      {textoApoio && (
+        <section className="questao-texto-apoio">
+          <strong>Texto de apoio</strong>
+          <p className="questao-enunciado">{textoApoio}</p>
+        </section>
+      )}
+
+      {enunciado && (
+        <section className="questao-enunciado-container">
+          {textoApoio && <strong>Enunciado</strong>}
+          <p className="questao-enunciado">{enunciado}</p>
+        </section>
+      )}
+
+      {midias.map((midia, indice) => {
+        if (midia.tipo === 'imagem') {
+          const url = obterUrlImagem(midia.arquivo)
+
+          return (
+            <figure className="questao-midia" key={`imagem-${indice}`}>
+              {url ? (
+                <img
+                  src={url}
+                  alt={`Imagem da questão ${questao.numero ?? ''}`}
+                  loading="lazy"
+                />
+              ) : (
+                <p>Imagem não disponível.</p>
+              )}
+
+              <figcaption>
+                Página {midia.pagina ?? '—'} · Imagem ·
+                {' '}{midia.status || 'sem status de revisão'}
+              </figcaption>
+            </figure>
+          )
+        }
+
+        if (midia.tipo === 'tabela' && midia.conteudo) {
+          return (
+            <section className="questao-tabela" key={`tabela-${indice}`}>
+              <pre>{midia.conteudo}</pre>
+              <small>
+                Página {midia.pagina ?? '—'} · Tabela ·
+                {' '}{midia.status || 'sem status de revisão'}
+              </small>
+            </section>
+          )
+        }
+
+        return null
+      })}
 
       {alternativas.length > 0 && (
         <div className="alternativas">
           {alternativas.map((alternativa, indice) => {
-            const letra = alternativa.letra || String.fromCharCode(65 + indice)
+            const letra =
+              alternativa.letra || String.fromCharCode(65 + indice)
 
             return (
               <div className="alternativa" key={`${letra}-${indice}`}>
                 <strong>{letra}</strong>
-                <span>{alternativa.texto || 'Texto não disponível.'}</span>
+                <span>
+                  {alternativa.texto || 'Texto não disponível.'}
+                </span>
               </div>
             )
           })}
@@ -74,3 +153,5 @@ function CartaoQuestao({ questao }) {
 }
 
 export default CartaoQuestao
+
+

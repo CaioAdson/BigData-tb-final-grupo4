@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { buscarQuestoes } from '../services/servicoQuestoes'
 import CartaoQuestao from '../components/CartaoQuestao'
 import Paginacao from '../components/Paginacao'
@@ -9,13 +8,21 @@ function Questoes() {
   const [total, setTotal] = useState(0)
   const [pagina, setPagina] = useState(1)
   const [pesquisa, setPesquisa] = useState('')
+  const [area, setArea] = useState('')
+  const [ano, setAno] = useState('')
   const [tipoProva, setTipoProva] = useState('')
   const [tipoQuestao, setTipoQuestao] = useState('')
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
+  const [tentativa, setTentativa] = useState(0)
 
   const tamanho = 10
   const totalPaginas = Math.ceil(total / tamanho)
+
+  const descricaoEdicao = [
+    area || 'Todas as áreas',
+    ano || 'Todas as edições',
+  ].join(' — ')
 
   useEffect(() => {
     let ativo = true
@@ -27,7 +34,8 @@ function Questoes() {
 
         const dados = await buscarQuestoes({
           pesquisa,
-          ano: 2024,
+          area,
+          ano,
           tipoProva,
           tipoQuestao,
           pagina,
@@ -57,10 +65,20 @@ function Questoes() {
     return () => {
       ativo = false
     }
-  }, [pesquisa, tipoProva, tipoQuestao, pagina])
+  }, [pesquisa, area, ano, tipoProva, tipoQuestao, pagina, tentativa])
 
   function atualizarPesquisa(valor) {
     setPesquisa(valor)
+    setPagina(1)
+  }
+
+  function atualizarArea(valor) {
+    setArea(valor)
+    setPagina(1)
+  }
+
+  function atualizarAno(valor) {
+    setAno(valor)
     setPagina(1)
   }
 
@@ -85,7 +103,9 @@ function Questoes() {
           </div>
         </div>
 
-        <span className="cabecalho-ano">Edição 2024</span>
+        <span className="cabecalho-ano">
+          {ano || 'Todas as edições'}
+        </span>
       </header>
 
       <section className="conteudo">
@@ -93,7 +113,7 @@ function Questoes() {
           <span className="etiqueta">BANCO DE QUESTÕES OFICIAIS</span>
           <h1>Explore questões do ENADE</h1>
           <p>
-            Pesquise e consulte questões da prova de Matemática de 2024.
+            Pesquise e consulte questões de diferentes áreas e edições do ENADE.
           </p>
         </div>
 
@@ -119,6 +139,32 @@ function Questoes() {
 
         <section className="filtros">
           <div>
+            <label htmlFor="area">Área de conhecimento</label>
+            <select
+              id="area"
+              value={area}
+              onChange={(evento) => atualizarArea(evento.target.value)}
+            >
+              <option value="">Todas as áreas</option>
+              <option value="Matemática">Matemática</option>
+              <option value="Computação">Computação</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="ano">Ano</label>
+            <select
+              id="ano"
+              value={ano}
+              onChange={(evento) => atualizarAno(evento.target.value)}
+            >
+              <option value="">Todos os anos</option>
+              <option value="2024">2024</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
+
+          <div>
             <label htmlFor="tipo-prova">Tipo de prova</label>
             <select
               id="tipo-prova"
@@ -143,19 +189,12 @@ function Questoes() {
               <option value="discursiva">Discursiva</option>
             </select>
           </div>
-
-          <div>
-            <label htmlFor="ano">Ano</label>
-            <select id="ano" value="2024" disabled>
-              <option value="2024">2024</option>
-            </select>
-          </div>
         </section>
 
         <div className="lista-cabecalho">
           <div>
             <h2>Questões disponíveis</h2>
-            <p>Questões oficiais extraídas da prova de 2024.</p>
+            <p>{descricaoEdicao}</p>
           </div>
           <span>{total} resultado(s)</span>
         </div>
@@ -170,7 +209,10 @@ function Questoes() {
           <div className="mensagem estado-erro">
             <strong>Não foi possível carregar os dados.</strong>
             <p>{erro}</p>
-            <button type="button" onClick={() => setPagina(pagina)}>
+            <button
+              type="button"
+              onClick={() => setTentativa((valor) => valor + 1)}
+            >
               Tentar novamente
             </button>
           </div>
@@ -203,7 +245,7 @@ function Questoes() {
       </section>
 
       <footer className="rodape">
-        ENADE Search · Projeto de Big Data · Dados oficiais do ENADE 2024
+        ENADE Search · Projeto de Big Data · Questões oficiais do ENADE
       </footer>
     </main>
   )

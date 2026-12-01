@@ -154,6 +154,8 @@ services:
     container_name: enade-api
     ports:
       - "8001:8000"
+    volumes:
+      - ./data:/data:ro
     environment:
       ES_URL: http://elasticsearch:9200
       ES_INDEX: ${ES_INDEX:-enade-questoes}

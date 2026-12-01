@@ -1,6 +1,9 @@
 ﻿import hashlib
 import json
 import os
+from pathlib import Path
+
+from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 
@@ -12,6 +15,7 @@ ES_URL = os.getenv("ES_URL", "http://localhost:9200")
 ES_INDEX = os.getenv("ES_INDEX", "enade-questoes")
 REDIS_URL = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 CACHE_TTL = int(os.getenv("CACHE_TTL", "300"))
+MEDIA_ROOT = Path(os.getenv("MEDIA_ROOT", "/data"))
 
 es = None
 cache = None
@@ -46,6 +50,21 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.get("/api/midia/{ano}/{nome_arquivo}")
+async def buscar_midia(ano: int, nome_arquivo: str):
+    if ano not in (2023, 2024):
+        raise HTTPException(status_code=404, detail="Ano não encontrado")
+
+    if Path(nome_arquivo).name != nome_arquivo:
+        raise HTTPException(status_code=400, detail="Nome de arquivo inválido")
+
+    arquivo = MEDIA_ROOT / f"midia-{ano}" / nome_arquivo
+
+    if not arquivo.is_file():
+        raise HTTPException(status_code=404, detail="Mídia não encontrada")
+
+    return FileResponse(arquivo)
 
 async def consultar_cache(chave: str):
     try:
