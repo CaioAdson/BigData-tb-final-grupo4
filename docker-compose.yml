@@ -145,7 +145,7 @@ services:
     command: ["--manifest", "/data/manifest.csv"]
     environment: *pipeline-env
     volumes:
-      - ./data:/data:ro
+      - ./data:/data
     depends_on:
       kafka-init:
         condition: service_completed_successfully
