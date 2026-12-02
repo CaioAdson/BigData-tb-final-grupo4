@@ -16,6 +16,7 @@ from pathlib import Path
 
 from . import config
 from .extrator import extrair_prova
+from .limpeza import limpar_documento
 
 log = logging.getLogger("produtor")
 
@@ -50,6 +51,7 @@ def extrair_manifesto(caminho: Path, pasta_midia: Path | None):
             log.exception("falha ao extrair %s (pulando)", item["pdf_prova"])
             continue
         for d in docs:
+            limpar_documento(d)
             d["extraido_em"] = agora
             yield d
 
