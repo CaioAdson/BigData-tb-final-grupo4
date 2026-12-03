@@ -533,12 +533,15 @@ def parse_bloco(textos: list[str], discursiva: bool) -> dict:
                     flags=re.IGNORECASE
                 ).strip()
 
-                # Remove numero de pagina isolado no final da alternativa.
-                conteudo = re.sub(
-                    r"\s+\d{1,2}\s*$",
-                    "",
-                    conteudo
-                ).strip()
+                # Numero de pagina so aparece colado na ULTIMA alternativa; as demais sao
+                # delimitadas pelo marcador seguinte. Alternativas numericas ("10 1 0") nao
+                # sao tocadas: so remove se o numero vier depois de algo que nao seja digito.
+                if numero_alternativa == len(sequencia) - 1:
+                    conteudo = re.sub(
+                        r"(?<=[^\d\s])\s+\d{1,2}\s*$",
+                        "",
+                        conteudo
+                    ).strip()
                 
                 # Remove o rodape do ENADE que contem a marca VALIDINEP.
                 conteudo = re.sub(
