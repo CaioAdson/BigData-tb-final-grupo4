@@ -15,7 +15,7 @@ _CODIGO_PROVA = re.compile(r"\*R\d{3,}\*\S*")
 _RASCUNHO = re.compile(r"\s*\bRASCUNHO(?:\s+\d{1,2}){3,}[\s\S]*$")
 # O PDF usa ligaduras (ti, tt, fi, fl) e o extrator deixa um espaco depois delas.
 # Um "ti" sozinho nao e juntado, porque pode ser o pronome ("para ti").
-_LIGADURA = re.compile(r"\b(\w+(?:ti|tt|fi|fl)|fi|fl|tt)\s(?=[a-zà-ÿ])")
+_LIGADURA = re.compile(r"(?<=\w(?:ti|tí|tt|fi|fl)) (?=[a-zà-ÿ])")
 _AREA_A4 = 595.0 * 842.0
 
 
@@ -26,7 +26,9 @@ def limpar_texto(texto):
     t = _MARCA_DAGUA.sub(" ", t)
     t = _CODIGO_PROVA.sub(" ", t)
     t = _RASCUNHO.sub("", t)
-    t = _LIGADURA.sub(r"\1", t)
+    anterior = None
+    while anterior != t:  # repete: "justi fi cati va" precisa de mais de uma passada
+        anterior, t = t, _LIGADURA.sub("", t)
     return re.sub(r"[ \t]+", " ", t).strip()
 
 

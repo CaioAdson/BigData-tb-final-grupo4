@@ -9,3 +9,6 @@ desigualdade social, desigualdade, exclusao social
 informatica, computacao
 privacidade, lgpd
 saude publica, sus
+inteligencia artificial, ia
+feminicidio, violencia domestica
+racismo, discriminacao racial, preconceito racial

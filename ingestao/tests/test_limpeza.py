@@ -8,6 +8,8 @@ class TestLimpeza(unittest.TestCase):
         self.assertEqual(limpar_texto("Insti tuto de Geografi a"), "Instituto de Geografia")
         self.assertEqual(limpar_texto("a justi fi cati va correta"), "a justificativa correta")
         self.assertEqual(limpar_texto("htt ps://x.gov.br"), "https://x.gov.br")
+        self.assertEqual(limpar_texto("sejam repeti ti vas"), "sejam repetitivas")
+        self.assertEqual(limpar_texto("Estatí sti ca"), "Estatística")
 
     def test_nao_junta_pronome(self):
         self.assertEqual(limpar_texto("isto e para ti mesmo"), "isto e para ti mesmo")
