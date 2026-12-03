@@ -36,9 +36,14 @@ def ler_manifesto(caminho: Path):
                 "ano": int(lin["ano"]), "qtd_fg": int(lin.get("qtd_fg") or 8),
             }
 
+def carregar_competencias(manifesto: Path) -> dict:
+    """data/competencias.json (id -> lista), gerado por scripts/classificar_competencias.py."""
+    arquivo = manifesto.resolve().parent / "competencias.json"
+    return json.loads(arquivo.read_text(encoding="utf-8")) if arquivo.exists() else {}
 
 def extrair_manifesto(caminho: Path, pasta_midia: Path | None):
     agora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    competencias = carregar_competencias(caminho)
     for item in ler_manifesto(caminho):
         if not item["pdf_prova"].exists():
             log.error("PDF nao encontrado: %s (pulando)", item["pdf_prova"])
@@ -50,11 +55,13 @@ def extrair_manifesto(caminho: Path, pasta_midia: Path | None):
         except Exception:
             log.exception("falha ao extrair %s (pulando)", item["pdf_prova"])
             continue
+        
         for d in docs:
             limpar_documento(d)
+            if d["id"] in competencias:
+                d["competencias"] = competencias[d["id"]]
             d["extraido_em"] = agora
             yield d
-
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
