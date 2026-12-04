@@ -26,7 +26,7 @@ function CartaoQuestao({ questao }) {
   function obterUrlImagem(caminho) {
     const nomeArquivo = caminho?.split(/[\\/]/).pop()
 
-    if (!nomeArquivo || ![2023, 2024].includes(Number(questao.ano))) {
+    if (!nomeArquivo || !Number.isInteger(Number(questao.ano))) {
       return null
     }
 

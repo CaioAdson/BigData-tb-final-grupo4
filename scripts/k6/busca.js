@@ -32,7 +32,11 @@ export function setup() {
     JSON.stringify({ usuario: 'prof.demo', senha: __ENV.SENHA }),
     { headers: { 'Content-Type': 'application/json' } });
   if (r.status !== 200) throw new Error(`login falhou: ${r.status}`);
-  return { token: r.json('access_token') };
+    const token = r.json('access_token');
+  http.post(`${API}/api/cache/invalidar`, null, { headers: { Authorization: `Bearer ${token}` } });
+  const m = http.get(`${API}/api/cache/metricas`, { headers: { Authorization: `Bearer ${token}` } });
+  console.log(`metricas ANTES: ${m.body}`);
+  return { token };
 }
 
 function buscar(token, termo, pagina, tamanho) {
