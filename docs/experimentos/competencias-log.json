@@ -1,0 +1,45 @@
+{
+  "execucoes": [
+    {
+      "data": "2026-12-03T23:25:11+00:00",
+      "modelo": "qwen2.5:7b",
+      "processadas": 5,
+      "falhas": [],
+      "tempo_medio_s": 28.38,
+      "tempo_total_s": 141.9
+    },
+    {
+      "data": "2026-12-04T00:24:09+00:00",
+      "modelo": "qwen2.5:7b",
+      "processadas": 99,
+      "falhas": [],
+      "tempo_medio_s": 35.11,
+      "tempo_total_s": 3475.6
+    }
+  ],
+  "taxonomia": [
+    "Interpretação de textos, gráficos e dados",
+    "Argumentação e análise crítica",
+    "Ética, cidadania e direitos humanos",
+    "Diversidade, inclusão e relações étnico-raciais e de gênero",
+    "Meio ambiente e sustentabilidade",
+    "Ciência, tecnologia e sociedade",
+    "Raciocínio lógico-matemático e resolução de problemas",
+    "Fundamentos e prática de computação",
+    "Metodologias, práticas de ensino e avaliação",
+    "Políticas educacionais e educação inclusiva",
+    "Eletrônica, circuitos, sinais e sistemas embarcados"
+  ],
+  "distribuicao": {
+    "Argumentação e análise crítica": 28,
+    "Eletrônica, circuitos, sinais e sistemas embarcados": 6,
+    "Diversidade, inclusão e relações étnico-raciais e de gênero": 4,
+    "Fundamentos e prática de computação": 4,
+    "Raciocínio lógico-matemático e resolução de problemas": 35,
+    "Meio ambiente e sustentabilidade": 1,
+    "Ética, cidadania e direitos humanos": 13,
+    "Metodologias, práticas de ensino e avaliação": 7,
+    "Interpretação de textos, gráficos e dados": 3,
+    "Ciência, tecnologia e sociedade": 3
+  }
+}
