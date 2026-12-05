@@ -226,8 +226,7 @@ services:
       LDAP_URL: ldap://ldap:389
       LDAP_BIND_DN: cn=leitura,dc=enade,dc=local
       LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD}
-      CORS_ORIGENS: ${CORS_ORIGENS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5176,http://127.0.0.1:5176}
-      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      CORS_ORIGENS: ${CORS_ORIGENS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5175,http://127.0.0.1:5175,http://localhost:5176,http://127.0.0.1:5176}
       LDAP_ADMIN_DN: ${LDAP_ADMIN_DN:-cn=admin,dc=enade,dc=local}
       LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD}
     depends_on:

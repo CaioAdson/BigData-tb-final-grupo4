@@ -39,7 +39,27 @@ function Aluno() {
   }
 
   useEffect(() => {
-    carregarHistorico()
+    let cancelado = false
+
+    async function carregar() {
+      try {
+        const dados = await buscarHistorico()
+
+        if (!cancelado) {
+          setHistorico(dados.tentativas || [])
+        }
+      } catch {
+        if (!cancelado) {
+          setErro('Não foi possível carregar o histórico.')
+        }
+      }
+    }
+
+    carregar()
+
+    return () => {
+      cancelado = true
+    }
   }, [])
 
   async function iniciar() {
@@ -193,7 +213,7 @@ function Aluno() {
         </button>
       </header>
 
-           <nav className="area-navegacao">
+      <nav className="area-navegacao">
         <button
           className={aba === 'inicio' ? 'ativo' : ''}
           onClick={() => setAba('inicio')}
@@ -219,7 +239,7 @@ function Aluno() {
           Meu carrinho
         </button>
       </nav>
-      
+
       {erro && <div className="area-erro">{erro}</div>}
 
       {aba === 'inicio' && (
@@ -337,9 +357,11 @@ function Aluno() {
 
               <div className="aluno-resumo-linha">
                 <span>Taxa de acerto</span>
-                <strong>{totalRespondidas
-                  ? `${((totalAcertos / totalRespondidas) * 100).toFixed(1)}%`
-                  : '0%'}</strong>
+                <strong>
+                  {totalRespondidas
+                    ? `${((totalAcertos / totalRespondidas) * 100).toFixed(1)}%`
+                    : '0%'}
+                </strong>
               </div>
 
               <button

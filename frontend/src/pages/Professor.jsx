@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { cadastrarAluno } from '../services/servicoAlunos'
 import {
   ResponsiveContainer,
@@ -31,7 +31,7 @@ function Professor() {
   const [ano, setAno] = useState('')
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
-    const [novoAluno, setNovoAluno] = useState({
+  const [novoAluno, setNovoAluno] = useState({
     nome: '',
     usuario: '',
     senha: '',
@@ -40,7 +40,7 @@ function Professor() {
   const [mensagemCadastro, setMensagemCadastro] = useState('')
   const [erroCadastro, setErroCadastro] = useState('')
 
-    async function handleCadastrarAluno(e) {
+  async function handleCadastrarAluno(e) {
     e.preventDefault()
 
     setCadastrando(true)
@@ -75,7 +75,7 @@ function Professor() {
     }
   }
 
-  async function carregarDados() {
+  const carregarDados = useCallback(async () => {
     try {
       setCarregando(true)
       setErro('')
@@ -99,10 +99,46 @@ function Professor() {
     } finally {
       setCarregando(false)
     }
-  }
+  }, [curso, ano])
 
   useEffect(() => {
-    carregarDados()
+    let cancelado = false
+
+    async function carregar() {
+      try {
+        const [dadosPainel, dadosAlunos, dadosDesempenho] =
+          await Promise.all([
+            buscarPainelProfessor(),
+            buscarAlunos({ curso, ano }),
+            buscarDesempenhoAlunos({ curso, ano }),
+          ])
+
+        if (!cancelado) {
+          setPainel(dadosPainel)
+          setAlunos(dadosAlunos.alunos || [])
+          setTentativas(dadosDesempenho.tentativas || [])
+          setErro('')
+        }
+      } catch (erroApi) {
+        if (!cancelado) {
+          setErro(
+            erroApi.response?.data?.detail ||
+            erroApi.response?.data?.erro?.mensagem ||
+            'Não foi possível carregar os dados do painel.'
+          )
+        }
+      } finally {
+        if (!cancelado) {
+          setCarregando(false)
+        }
+      }
+    }
+
+    carregar()
+
+    return () => {
+      cancelado = true
+    }
   }, [curso, ano])
 
   const totalTentativas = alunos.reduce(
@@ -154,28 +190,30 @@ function Professor() {
           <p>Acompanhe o acervo e o desempenho dos estudantes.</p>
         </div>
 
-        <button onClick={() => {
-          sessionStorage.removeItem('access_token')
-          sessionStorage.removeItem('usuario')
-          window.location.href = '/login'
-        }}>
+        <button
+          onClick={() => {
+            sessionStorage.removeItem('access_token')
+            sessionStorage.removeItem('usuario')
+            window.location.href = '/login'
+          }}
+        >
           Sair
         </button>
       </header>
 
       <nav className="area-navegacao">
-            <button className="ativo">Visão geral</button>
+        <button className="ativo">Visão geral</button>
 
-            <button onClick={() => window.location.href = '/questoes'}>
-            Consultar questões
-            </button>
+        <button onClick={() => (window.location.href = '/questoes')}>
+          Consultar questões
+        </button>
 
-            <button onClick={() => window.location.href = '/carrinho'}>
-            Meu carrinho
-            </button>
+        <button onClick={() => (window.location.href = '/carrinho')}>
+          Meu carrinho
+        </button>
       </nav>
 
-            <section className="area-card cadastro-aluno">
+      <section className="area-card cadastro-aluno">
         <h2>Cadastrar novo aluno</h2>
         <p>
           Crie uma conta de estudante. O acesso será disponibilizado
@@ -366,10 +404,7 @@ function Professor() {
             <article className="area-card">
               <h2>Desempenho dos estudantes</h2>
               <ResponsiveContainer width="100%" height={280}>
-                <BarChart
-                  data={alunos}
-                  margin={{ bottom: 45 }}
-                >
+                <BarChart data={alunos} margin={{ bottom: 45 }}>
                   <CartesianGrid strokeDasharray="3 3" />
                   <XAxis
                     dataKey="estudante_nome"
@@ -401,9 +436,11 @@ function Professor() {
                 <span>Erros</span>
               </div>
               <div>
-                <strong>{cache.hit_rate != null
-                  ? `${(cache.hit_rate * 100).toFixed(1)}%`
-                  : '—'}</strong>
+                <strong>
+                  {cache.hit_rate != null
+                    ? `${(cache.hit_rate * 100).toFixed(1)}%`
+                    : '—'}
+                </strong>
                 <span>Taxa de acerto do cache</span>
               </div>
             </div>
@@ -439,7 +476,9 @@ function Professor() {
             <h2>Estudantes</h2>
 
             {alunos.length === 0 ? (
-              <p>Nenhum estudante possui tentativas para os filtros selecionados.</p>
+              <p>
+                Nenhum estudante possui tentativas para os filtros selecionados.
+              </p>
             ) : (
               <div className="tabela-responsiva">
                 <table className="tabela-professor">
@@ -461,7 +500,9 @@ function Professor() {
                         <td>{aluno.questoes_respondidas}</td>
                         <td>{aluno.acertos}</td>
                         <td>{aluno.erros}</td>
-                        <td>{Number(aluno.media_percentual).toFixed(1)}%</td>
+                        <td>
+                          {Number(aluno.media_percentual).toFixed(1)}%
+                        </td>
                       </tr>
                     ))}
                   </tbody>

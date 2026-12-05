@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from 'react'
+﻿
+import { useCallback, useEffect, useState } from 'react'
 import {
   buscarCarrinho,
   removerQuestao,
@@ -19,18 +20,20 @@ function Carrinho() {
   const [mensagem, setMensagem] = useState('')
   const [erro, setErro] = useState('')
 
-  let usuario = {}
-  try {
-    usuario = JSON.parse(sessionStorage.getItem('usuario') || '{}')
-  } catch {
-    usuario = {}
-  }
+  const usuario = (() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('usuario') || '{}')
+    } catch {
+      return {}
+    }
+  })()
 
   const ehProfessor = usuario.perfil === 'professor'
 
-  async function carregarCarrinho() {
+  const carregarCarrinho = useCallback(async () => {
     setCarregando(true)
     setErro('')
+
     try {
       const dados = await buscarCarrinho()
       setCarrinho(dados)
@@ -39,14 +42,39 @@ function Carrinho() {
     } finally {
       setCarregando(false)
     }
-  }
+  }, [])
 
   useEffect(() => {
-    carregarCarrinho()
+    let cancelado = false
+
+    async function carregar() {
+      try {
+        const dados = await buscarCarrinho()
+
+        if (!cancelado) {
+          setCarrinho(dados)
+        }
+      } catch {
+        if (!cancelado) {
+          setErro('Não foi possível carregar o carrinho. Verifique sua sessão.')
+        }
+      } finally {
+        if (!cancelado) {
+          setCarregando(false)
+        }
+      }
+    }
+
+    carregar()
+
+    return () => {
+      cancelado = true
+    }
   }, [])
 
   function mensagemErro(error, padrao) {
     const detalhe = error?.response?.data
+
     if (detalhe instanceof Blob) {
       return detalhe.text().then((texto) => {
         try {
@@ -57,12 +85,14 @@ function Carrinho() {
         }
       })
     }
+
     return Promise.resolve(detalhe?.erro?.mensagem || padrao)
   }
 
   async function handleRemover(id) {
     setErro('')
     setMensagem('')
+
     try {
       const dados = await removerQuestao(id)
       setCarrinho(dados)
@@ -77,6 +107,7 @@ function Carrinho() {
 
     setErro('')
     setMensagem('')
+
     try {
       await limparCarrinho()
       await carregarCarrinho()
@@ -116,14 +147,23 @@ function Carrinho() {
 
       setMensagem(`Simulado exportado em ${formato.toUpperCase()}.`)
     } catch (error) {
-      setErro(await mensagemErro(error, 'Não foi possível exportar. Verifique se há questões no carrinho.'))
+      setErro(
+        await mensagemErro(
+          error,
+          'Não foi possível exportar. Verifique se há questões no carrinho.'
+        )
+      )
     } finally {
       setExportando(false)
     }
   }
 
   if (carregando) {
-    return <main className="pagina-carrinho"><p>Carregando carrinho...</p></main>
+    return (
+      <main className="pagina-carrinho">
+        <p>Carregando carrinho...</p>
+      </main>
+    )
   }
 
   return (
@@ -134,7 +174,8 @@ function Carrinho() {
           <h1>Meu carrinho</h1>
           <p>Revise as questões selecionadas antes de exportar seu simulado.</p>
         </div>
-                <div className="acoes-carrinho">
+
+        <div className="acoes-carrinho">
           <button
             className="botao-secundario"
             onClick={() => window.history.back()}
@@ -144,7 +185,9 @@ function Carrinho() {
 
           <button
             className="botao-secundario"
-            onClick={() => window.location.href = '/questoes'}
+            onClick={() => {
+              window.location.href = '/questoes'
+            }}
           >
             Consultar questões
           </button>
@@ -154,11 +197,16 @@ function Carrinho() {
       <section className="resumo-carrinho">
         <div>
           <span>Questões selecionadas</span>
-          <strong>{carrinho.total} / {carrinho.maximo}</strong>
+          <strong>
+            {carrinho.total} / {carrinho.maximo}
+          </strong>
         </div>
+
         <div>
           <span>Tempo restante do carrinho</span>
-          <strong>{Math.max(0, carrinho.expira_em || 0)} segundos</strong>
+          <strong>
+            {Math.max(0, carrinho.expira_em || 0)} segundos
+          </strong>
         </div>
       </section>
 
@@ -168,10 +216,15 @@ function Carrinho() {
       {carrinho.questoes.length === 0 ? (
         <section className="carrinho-vazio">
           <h2>Seu carrinho está vazio</h2>
-          <p>Pesquise questões do ENADE e adicione-as para montar seu simulado.</p>
+          <p>
+            Pesquise questões do ENADE e adicione-as para montar seu simulado.
+          </p>
+
           <button
             className="botao-principal"
-            onClick={() => window.location.href = '/questoes'}
+            onClick={() => {
+              window.location.href = '/questoes'
+            }}
           >
             Buscar questões
           </button>
@@ -186,9 +239,15 @@ function Carrinho() {
                     <span className="identificador-questao">
                       Questão {questao.numero} • {questao.ano}
                     </span>
+
                     <h2>{questao.curso}</h2>
-                    <p>{questao.area} • {questao.tipo_prova} • {questao.tipo_questao}</p>
+
+                    <p>
+                      {questao.area} • {questao.tipo_prova} •{' '}
+                      {questao.tipo_questao}
+                    </p>
                   </div>
+
                   <button
                     className="botao-remover"
                     onClick={() => handleRemover(questao.id)}
@@ -228,12 +287,15 @@ function Carrinho() {
             <div>
               <h2>Exportar simulado</h2>
               <p>Baixe as questões selecionadas em PDF ou JSON.</p>
+
               {ehProfessor && (
                 <label className="opcao-gabarito">
                   <input
                     type="checkbox"
                     checked={incluirGabarito}
-                    onChange={(event) => setIncluirGabarito(event.target.checked)}
+                    onChange={(event) =>
+                      setIncluirGabarito(event.target.checked)
+                    }
                   />
                   Incluir gabarito no arquivo
                 </label>
@@ -248,6 +310,7 @@ function Carrinho() {
               >
                 Exportar PDF
               </button>
+
               <button
                 className="botao-secundario"
                 onClick={() => handleExportar('json')}
@@ -255,6 +318,7 @@ function Carrinho() {
               >
                 Exportar JSON
               </button>
+
               <button
                 className="botao-perigo"
                 onClick={handleLimpar}
