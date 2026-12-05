@@ -1,0 +1,102 @@
+﻿id,pdf,pagina,tipo_questao,gabarito,n_alternativas,alerta_qualidade,enunciado_extraido,ok_segmentacao,ok_enunciado,ok_alternativas,ok_gabarito,ok_midia,obs
+
+licenciatura-em-matematica-2024-ce-041,2024_matematica_caderno_1_prova.pdf,30,objetiva,D,4,False,"acerca dos colegas e, após um debate, eles resolveram coletar os dados sobre o tempo de uso aproximado do celular em redes sociais. Solicitou, então, que 11 alunos da turma olhassem em seus celulares ",,,,,,
+
+engenharia-de-computacao-2023-ce-013,2023_engenharia_computacao_prova.pdf,17,objetiva,D,5,False,"Após aplicar a lei de Kirchoff das correntes para os cortes X = {1, 4, 5}, Y = {1, 2, 3, 5} e Z = {1, 4, 3, 6}, assinale a opção que apresenta equações válidas para a soma algébrica das correntes em d",,,,,,
+
+engenharia-de-computacao-2023-fg-003,2023_engenharia_computacao_prova.pdf,5,objetiva,B,5,True,"Estudos realizados em 2021 pelo Fundo das Nações Unidas para a Infância (Unicef), em parceria com a Organização Mundial da Saúde (OMS), mostraram que, no Brasil, houve uma queda brusca da taxa de vaci",,,,,,
+
+licenciatura-em-matematica-2024-ce-054,2024_matematica_caderno_1_prova.pdf,39,objetiva,D,4,False,Considere que um fazendeiro dispõe de 80 metros de cerca pré-fabricada e pretende utilizar esse material para cercar um terreno retangular destinado a servir de curral para seu gado. 2. Para realizar ,,,,,,
+
+engenharia-de-computacao-2023-ce-034,2023_engenharia_computacao_prova.pdf,36,objetiva,C,5,True,"Cada roteador em redes de computadores precisa implementar alguma estratégia de enfileiramento para controlar como os pacotes são armazenados em buffer enquanto esperam para serem transmitidos, indepe",,,,,,
+
+engenharia-de-computacao-2023-ce-030,2023_engenharia_computacao_prova.pdf,33,objetiva,E,5,False,"Considere que, para melhorar o desempenho de sistemas computacionais, projetistas de hardware decidam aumentar o número de processadores em vez de aumentar a frequência de clock. Dessa forma, surge a ",,,,,,
+
+engenharia-de-computacao-2023-ce-027,2023_engenharia_computacao_prova.pdf,30,objetiva,C,5,False,"Com base nesse contexto, é correto afirmar que",,,,,,
+
+engenharia-de-computacao-2023-ce-016,2023_engenharia_computacao_prova.pdf,20,objetiva,E,5,False,"A partir dessas informações, observe o código apresentado a seguir, escrito na linguagem C, que faz uso de operações binárias sobre variáveis inteiras. #include <stdio.h> int main() { int a, b; int x,",,,,,,
+
+licenciatura-em-matematica-2024-ce-060,2024_matematica_caderno_1_prova.pdf,43,objetiva,A,4,True,Uma professora de Matemática apresentou o exercício a seguir em uma das suas aulas de trigonometria para o Ensino Médio. Um trabalhador da construção civil precisa redirecionar o meio fio de uma calça,,,,,,
+
+engenharia-de-computacao-2023-ce-012,2023_engenharia_computacao_prova.pdf,16,objetiva,A,5,False,"A partir dessas informações, considere que, em um cluster computacional, haja 10 computadores com configurações de hardware diferentes. Os administradores desse cluster pretendem desenvolver um algori",,,,,,
+
+licenciatura-em-matematica-2024-ce-046,2024_matematica_caderno_1_prova.pdf,34,objetiva,C,4,False,"Com base nessas informações, assinale a opção que apresenta uma característica correta, decorrente dessa propriedade aritmética. A",,,,,,
+
+licenciatura-em-matematica-2024-ce-029,2024_matematica_caderno_1_prova.pdf,22,objetiva,C,4,False,"Após os alunos desenvolverem seus cálculos com papel e lápis, pediu a um estudante que escrevesse a resposta no quadro, mostrada abaixo. Resposta 1: 0,73737373737373... Em seguida, repetiu o pedido a ",,,,,,
+
+engenharia-de-computacao-2023-ce-010,2023_engenharia_computacao_prova.pdf,14,objetiva,B,5,False,"Diante disso, considere uma situação hipotética em que seja preciso construir resistores cilíndricos na forma da figura a seguir, a fim de serem utilizados em um circuito de corrente contínua que poss",,,,,,
+
+licenciatura-em-matematica-2024-ce-035,2024_matematica_caderno_1_prova.pdf,27,objetiva,B,4,True,Um analista de dados de uma Secretaria Estadual de Educação está trabalhando com um banco de dados do seu estado que contém informações sobre taxa de evasão escolar no Ensino Fundamental em diferentes,,,,,,
+
+licenciatura-em-matematica-2024-fg-015,2024_matematica_caderno_1_prova.pdf,11,objetiva,,4,False,"Tendo em vista o que estabelece o Estatuto da Criança e do Adolescente, assinale a opção que apresenta o encaminhamento imediato a ser realizado pela escola nessa situação.",,,,,,
+
+engenharia-de-computacao-2023-fg-004,2023_engenharia_computacao_prova.pdf,6,objetiva,A,5,True,"T EXTO 1 A Inteligência Artificial (IA) generativa é capaz de criar novos dados, únicos, que possibilitam aprender por conta própria, indo além do que a tecnologia tradicional proporciona, visto que e",,,,,,
+
+licenciatura-em-matematica-2024-ce-061,2024_matematica_caderno_1_prova.pdf,44,objetiva,D,4,False,"Com base nessa situação, a proposta de estratégia apresentada tem como finalidade proporcionar condições para que os alunos reconheçam que",,,,,,
+
+licenciatura-em-matematica-2024-ce-051,2024_matematica_caderno_1_prova.pdf,37,objetiva,A,4,False,"Nesse contexto, é correto afirmar que o comentário do estudante acerca das retas contraria o",,,,,,
+
+engenharia-de-computacao-2023-ce-026,2023_engenharia_computacao_prova.pdf,30,objetiva,E,5,False,"Considere um cenário em que um computador seja organizado com múltiplos processadores, os quais compartilham a mesma memória RAM. Cada processador possui múltiplos núcleos. Nesse arranjo, o sistema op",,,,,,
+
+engenharia-de-computacao-2023-ce-028,2023_engenharia_computacao_prova.pdf,31,objetiva,A,5,False,"Com relação à memória paginada, avalie as asserções a seguir e a relação proposta entre elas. I. Quando um processo é escalonado para execução, tanto a MMU (Memory Management Unit) quanto o TLB são re",,,,,,
+
+licenciatura-em-matematica-2024-fg-025,2024_matematica_caderno_1_prova.pdf,17,objetiva,D,4,False,"a partir da Lei n. 11.645/2008. Rio de Janeiro: Garamond, 2016 (adaptado). Estaria em conformidade com as ideias apresentadas no texto a elaboração de uma proposta educacional que",,,,,,
+
+licenciatura-em-matematica-2024-ce-037,2024_matematica_caderno_1_prova.pdf,28,objetiva,A,4,False,"em relação ao gene Um aluno da sala identificou-se com o exemplo, já que seu sangue era do tipo O e o de seus pais eram do tipo A. Sabendo que seus pais pretendem ter outros dois filhos, esse aluno fe",,,,,,
+
+licenciatura-em-matematica-2024-ce-047,2024_matematica_caderno_1_prova.pdf,34,objetiva,C,4,True,"As potencialidades dos alunos devem ser estimuladas para que haja um aprendizado efetivo. No ensino da Matemática para pessoas com deficiência visual, que é o nosso foco, teremos que buscar outras for",,,,,,
+
+licenciatura-em-matematica-2024-ce-031,2024_matematica_caderno_1_prova.pdf,24,objetiva,C,4,False,"Com base nessas observações, é correto afirmar que o sistema de numeração egípcio se assemelha ao nosso sistema de numeração decimal, pois ambos",,,,,,
+
+engenharia-de-computacao-2023-ce-024,2023_engenharia_computacao_prova.pdf,27,objetiva,D,5,False,"Considere que uma tensão V na porta corresponda ao valor lógico 1 e que uma tensão próxima a 0 V DD corresponda ao valor lógico 0. Com base nas informações apresentadas e no esquema da figura, avalie ",,,,,,
+
+licenciatura-em-matematica-2024-ce-052,2024_matematica_caderno_1_prova.pdf,38,objetiva,A,4,True,Um professor propôs o seguinte desafio para seus alunos resolverem em casa: O que é o que é? Tem quatro lados e duas diagonais? Um dos alunos voltou com duas respostas: uma inicialmente elaborada por ,,,,,,
+
+licenciatura-em-matematica-2024-fg-014,2024_matematica_caderno_1_prova.pdf,11,objetiva,C,4,False,"Com base no texto e na situação apresentada, é correto afirmar que a professora deveria incluir em seu planejamento escolar estudos sobre",,,,,,
+
+licenciatura-em-matematica-2024-ce-057,2024_matematica_caderno_1_prova.pdf,41,objetiva,C,4,False,"Com base nas resoluções apresentadas, assinale a opção correta.",,,,,,
+
+licenciatura-em-matematica-2024-fg-018,2024_matematica_caderno_1_prova.pdf,13,objetiva,B,4,False,"Considerando as mudanças econômicas, sociais e culturais que vêm ocorrendo, as configurações familiares também mudaram. Há famílias multigeracionais, famílias reconstituídas ou recasadas, famílias de ",,,,,,
+
+licenciatura-em-matematica-2024-ce-059,2024_matematica_caderno_1_prova.pdf,42,objetiva,C,4,True,"Uma turma de alunos do Ensino Médio realiza testes e conclui que números na forma a/b + c√2, com a ∈ Z e b, c ∈ Z* resultam em números irracionais. Um dos estudantes questiona como garantir que tais a",,,,,,
+
+engenharia-de-computacao-2023-fg-001-disc,2023_engenharia_computacao_prova.pdf,2,discursiva,,0,True,"Na publicação Síntese de Indicadores Sociais, divulgada pelo Instituto Brasileiro de Geografia e Estatí stica (IBGE) em 2022, é sistematizado um conjunto de informações sobre a realidade social brasil",,,,,,
+
+engenharia-de-computacao-2023-ce-019,2023_engenharia_computacao_prova.pdf,22,objetiva,B,5,False,"Com base nessas informações, considere uma linguagem de programação em que a sintaxe de uma operação aritmética seja dada pela seguinte gramática livre de contexto: S → var = E; | var = E; S E → E + E",,,,,,
+
+licenciatura-em-matematica-2024-ce-049,2024_matematica_caderno_1_prova.pdf,35,objetiva,C,4,True,"No ensino de equações na forma ax + b = c, com a, b ∈ ℝ* e c ∈ ℝ, usualmente, ao operar termos do lado esquerdo para o lado direito da equação, abordam-se o princípio aditivo do termo b e o princípio ",,,,,,
+
+licenciatura-em-matematica-2024-fg-004,2024_matematica_caderno_1_prova.pdf,4,objetiva,B,4,False,"Diante de relatos constantes, feitos por estudantes de uma escola, de casos de violência contra a mulher na comunidade em que se localiza a instituição, professores decidem realizar ações voltadas a e",,,,,,
+
+licenciatura-em-matematica-2024-ce-034,2024_matematica_caderno_1_prova.pdf,26,objetiva,C,4,False,"Após apresentar a Figura 1, o professor pediu que seus alunos calculassem a área do quadrilátero ABFC, a seguir, composto por esses triângulos. Figura 1: triângulo retângulo ABC e triângulo equilátero",,,,,,
+
+engenharia-de-computacao-2023-ce-018,2023_engenharia_computacao_prova.pdf,22,objetiva,B,5,False,"Com base nessas informações, considere uma lista linear implementada com um vetor dinâmico. Assuma que todos os itens inseridos na lista tenham o mesmo tamanho e que o vetor tenha tamanho inicial para",,,,,,
+
+licenciatura-em-matematica-2024-ce-045,2024_matematica_caderno_1_prova.pdf,33,objetiva,B,4,False,"Acerca da análise do conjunto-solução de uma inequação, um aluno do Ensino Médio apresentou a argumentação a seguir. O conjunto solução S == {x ∈ R||2 << x ≤≤ 5} é finito porque está entre 2 e 5, mas ",,,,,,
+
+licenciatura-em-matematica-2024-ce-030,2024_matematica_caderno_1_prova.pdf,23,objetiva,D,4,False,"diante de situações de partilha. Os níveis estão descritos a seguir. Nível 0: Ausência do PA: prevalecem as operações com quantidades conhecidas, porém não há a capacidade de estabelecer relações entr",,,,,,
+
+licenciatura-em-matematica-2024-ce-055,2024_matematica_caderno_1_prova.pdf,40,objetiva,B,4,False,"Considere que, nesse momento, a seção A está cheia, a seção B está com 3/4 de sua capacidade, e a seção C está com 2/3 de sua capacidade. Qual é a quantidade total de água presente no reservatório?",,,,,,
+
+licenciatura-em-matematica-2024-ce-053,2024_matematica_caderno_1_prova.pdf,39,objetiva,B,4,False,"Com base nesses vídeos, responderam a de equações polinomiais de 1º grau resolvidas um quiz composto por cinco questões de por eles. múltipla escolha sobre o tema. A partir da situação apresentada, é ",,,,,,
+
+licenciatura-em-matematica-2024-fg-009,2024_matematica_caderno_1_prova.pdf,7,objetiva,D,4,False,"A partir da perspectiva descrita, assinale a opção que apresenta uma ação adequada da gestão democrática na construção do PPP, com relação à dimensão da avaliação educacional.",,,,,,
+
+engenharia-de-computacao-2023-fg-006,2023_engenharia_computacao_prova.pdf,8,objetiva,C,5,False,"tendo em vista a possibilidade das várias manifestações culturais estabelecerem relação com a construção da memória e a definição da identidade cultural de um povo, avalie as afirmações a seguir. I. O",,,,,,
+
+engenharia-de-computacao-2023-ce-021,2023_engenharia_computacao_prova.pdf,24,objetiva,A,5,False,"a respeito de fundamentos de acessibilidade em IHC. Entre eles, estão os seguintes: Fundamento 1. Um produto ou serviço é equitativo quando é projetado de modo que possa atender a todos os usuários, i",,,,,,
+
+licenciatura-em-matematica-2024-ce-040,2024_matematica_caderno_1_prova.pdf,30,objetiva,D,4,False,"Considere que durante uma aula no Ensino Médio o professor resolveu recordar alguns conceitos relacionados a matrizes, como adição, multiplicação, transposta, inversa e determinante. No início (cid:30",,,,,,
+
+licenciatura-em-matematica-2024-fg-022,2024_matematica_caderno_1_prova.pdf,15,objetiva,B,4,False,acerca de suas responsabilidades e estilos de vida em relação ao desenvolvimento sustentável. Uma das ações deveria envolver atividades realizadas pelos estudantes com o suporte de tecnologias digitai,,,,,,
+
+engenharia-de-computacao-2023-ce-037,2023_engenharia_computacao_prova.pdf,38,objetiva,C,5,False,"A respeito da segurança de sistemas de computação, avalie as afirmações a seguir. I. A criptografia é um mecanismo que permite detectar a vulnerabilidade dos dados, tornando-os ilegíveis para usuários",,,,,,
+
+engenharia-de-computacao-2023-ce-015,2023_engenharia_computacao_prova.pdf,19,objetiva,C,5,False,"A partir dessas informações, assinale a opção que apresenta um trecho com memory leak.",,,,,,
+
+licenciatura-em-matematica-2024-fg-012,2024_matematica_caderno_1_prova.pdf,10,objetiva,A,4,False,"Após a apresentação do projeto, o professor foi questionado pelos pais sobre o uso da música de umbanda na escola como atividade pedagógica. Diante dessa situação, a gestão da escola deve",,,,,,
+
+engenharia-de-computacao-2023-fg-002,2023_engenharia_computacao_prova.pdf,4,objetiva,D,5,False,"Acerca do saneamento básico no Brasil, avalie as afirmações a seguir. I. A grave desigualdade social, evidenciada pela segregação nos espaços urbanos, é uma das barreiras para a universalização do ace",,,,,,
+
+licenciatura-em-matematica-2024-fg-007,2024_matematica_caderno_1_prova.pdf,6,objetiva,D,4,True,"Dentro do movimento escolanovista, desenvolveu-se, nos Estados Unidos, uma de suas mais destacadas correntes, a pedagogia pragmática ou progressivista, cujo principal representante foi John Dewey. As ",,,,,,
+

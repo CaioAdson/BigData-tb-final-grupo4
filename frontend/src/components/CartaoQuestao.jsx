@@ -1,7 +1,13 @@
 ﻿
+import { useState } from 'react'
 import api from '../services/api'
+import { adicionarQuestao } from '../services/servicoCarrinho'
 
 function CartaoQuestao({ questao }) {
+  const [adicionando, setAdicionando] = useState(false)
+  const [mensagem, setMensagem] = useState('')
+  const [erro, setErro] = useState('')
+
   const textoBase = questao.texto_base?.trim() || ''
   const enunciadoOriginal = questao.enunciado?.trim() || ''
   const textoBruto = questao.texto_bruto?.trim() || ''
@@ -31,6 +37,27 @@ function CartaoQuestao({ questao }) {
     }
 
     return `${api.defaults.baseURL}/api/midia/${questao.ano}/${encodeURIComponent(nomeArquivo)}`
+  }
+
+  async function handleAdicionar() {
+    if (!questao.id || adicionando) return
+
+    try {
+      setAdicionando(true)
+      setMensagem('')
+      setErro('')
+
+      await adicionarQuestao(questao.id)
+      setMensagem('Questão adicionada ao carrinho!')
+    } catch (erroApi) {
+      setErro(
+        erroApi.response?.data?.detail ||
+        erroApi.response?.data?.erro?.mensagem ||
+        'Não foi possível adicionar a questão.'
+      )
+    } finally {
+      setAdicionando(false)
+    }
   }
 
   return (
@@ -148,10 +175,21 @@ function CartaoQuestao({ questao }) {
           Atenção: podem existir alternativas incompletas.
         </p>
       )}
+
+      <div className="questao-acoes">
+        <button
+          type="button"
+          onClick={handleAdicionar}
+          disabled={adicionando || !questao.id}
+        >
+          {adicionando ? 'Adicionando...' : 'Adicionar ao carrinho'}
+        </button>
+
+        {mensagem && <p className="cadastro-sucesso">{mensagem}</p>}
+        {erro && <p className="area-erro">{erro}</p>}
+      </div>
     </article>
   )
 }
 
 export default CartaoQuestao
-
-

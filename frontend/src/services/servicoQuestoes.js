@@ -1,8 +1,10 @@
-﻿import api from './api'
+﻿
+import api from './api'
 
 export async function buscarQuestoes({
   pesquisa = '',
   area = '',
+  curso = '',
   ano = '',
   tipoProva = '',
   tipoQuestao = '',
@@ -16,6 +18,7 @@ export async function buscarQuestoes({
 
   if (pesquisa.trim()) parametros.q = pesquisa.trim()
   if (area) parametros.area = area
+  if (curso) parametros.curso = curso
   if (ano) parametros.ano = ano
   if (tipoProva) parametros.tipo_prova = tipoProva
   if (tipoQuestao) parametros.tipo_questao = tipoQuestao

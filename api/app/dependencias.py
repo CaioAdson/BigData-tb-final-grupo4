@@ -30,6 +30,8 @@ class Estado:
     carrinho: Carrinho
     autenticador: object  # AutenticadorLDAP
     kerberos: object | None = None  # ProvedorTokenKerberos
+    db_engine: object | None = None
+    db_sessoes: object | None = None
 
 
 @dataclass

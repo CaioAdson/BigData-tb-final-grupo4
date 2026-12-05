@@ -94,18 +94,34 @@ function Questoes() {
 
   return (
     <main className="aplicacao">
-      <header className="cabecalho">
-        <div className="marca">
-          <div className="marca-icone">E</div>
-          <div>
-            <strong>ENADE Search</strong>
-            <span>Plataforma de consulta de questões</span>
-          </div>
-        </div>
+            <header className="cabecalho">
+              <div className="marca">
+                <div className="marca-icone">E</div>
+                <div>
+                  <strong>ENADE Search</strong>
+                  <span>Plataforma de consulta de questões</span>
+                </div>
+              </div>
 
-        <span className="cabecalho-ano">
-          {ano || 'Todas as edições'}
-        </span>
+                <div className="cabecalho-acoes">
+                  <span className="cabecalho-ano">
+                    {ano || 'Todas as edições'}
+                  </span>
+                  
+                  <button
+                    type="button"
+                    onClick={() => window.history.back()}
+                  >
+                    ← Voltar
+                  </button>
+
+          <button
+            type="button"
+            onClick={() => window.location.href = '/carrinho'}
+          >
+            Meu carrinho
+          </button>
+        </div>
       </header>
 
       <section className="conteudo">

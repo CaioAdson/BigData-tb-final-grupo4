@@ -1,0 +1,471 @@
+{
+  "data": "2026-12-04T13:22:00+00:00",
+  "docs_por_fase": 2000,
+  "acervo_antes": 104,
+  "fase1_vazao": {
+    "docs": 2000,
+    "tempo_publicacao_s": 10.07,
+    "tempo_total_s": 18.94,
+    "docs_por_s": 105.6,
+    "amostras": [
+      {
+        "t": 10.13,
+        "indexados": 521,
+        "lag": 64
+      },
+      {
+        "t": 14.48,
+        "indexados": 1791
+      },
+      {
+        "t": 14.82,
+        "indexados": 1981
+      },
+      {
+        "t": 15.18,
+        "indexados": 1981
+      },
+      {
+        "t": 15.49,
+        "indexados": 1981
+      },
+      {
+        "t": 15.81,
+        "indexados": 1981
+      },
+      {
+        "t": 16.13,
+        "indexados": 2000,
+        "lag": 0
+      }
+    ]
+  },
+  "fase2_falha": {
+    "t_queda_s": 6.63,
+    "indexados_na_queda": 890,
+    "lag_pendente": 1000,
+    "contagem_estavel_parado": true,
+    "t_reinicio_s": 23.37,
+    "t_recuperacao_s": 30.22,
+    "indexados_ao_final": 2000,
+    "perdidos": 0,
+    "queda_tardia": false,
+    "amostras": [
+      {
+        "t": 0.35,
+        "indexados": 2000
+      },
+      {
+        "t": 0.54,
+        "indexados": 2000
+      },
+      {
+        "t": 0.66,
+        "indexados": 2000
+      },
+      {
+        "t": 0.78,
+        "indexados": 2000
+      },
+      {
+        "t": 0.91,
+        "indexados": 2000
+      },
+      {
+        "t": 1.03,
+        "indexados": 2000
+      },
+      {
+        "t": 1.18,
+        "indexados": 2000
+      },
+      {
+        "t": 1.29,
+        "indexados": 2000
+      },
+      {
+        "t": 1.4,
+        "indexados": 2000
+      },
+      {
+        "t": 1.54,
+        "indexados": 2000
+      },
+      {
+        "t": 1.66,
+        "indexados": 2000
+      },
+      {
+        "t": 1.77,
+        "indexados": 2000
+      },
+      {
+        "t": 1.88,
+        "indexados": 2000
+      },
+      {
+        "t": 2.0,
+        "indexados": 2000
+      },
+      {
+        "t": 2.11,
+        "indexados": 2000
+      },
+      {
+        "t": 2.22,
+        "indexados": 2000
+      },
+      {
+        "t": 2.35,
+        "indexados": 2000
+      },
+      {
+        "t": 2.46,
+        "indexados": 2000
+      },
+      {
+        "t": 2.58,
+        "indexados": 2000
+      },
+      {
+        "t": 2.71,
+        "indexados": 2000
+      },
+      {
+        "t": 2.83,
+        "indexados": 2000
+      },
+      {
+        "t": 2.97,
+        "indexados": 2000
+      },
+      {
+        "t": 3.1,
+        "indexados": 2000
+      },
+      {
+        "t": 3.22,
+        "indexados": 2000
+      },
+      {
+        "t": 3.33,
+        "indexados": 2000
+      },
+      {
+        "t": 3.44,
+        "indexados": 2000
+      },
+      {
+        "t": 3.57,
+        "indexados": 2000
+      },
+      {
+        "t": 3.68,
+        "indexados": 2000
+      },
+      {
+        "t": 3.81,
+        "indexados": 2000
+      },
+      {
+        "t": 3.92,
+        "indexados": 2000
+      },
+      {
+        "t": 4.03,
+        "indexados": 2000
+      },
+      {
+        "t": 4.15,
+        "indexados": 2000
+      },
+      {
+        "t": 4.27,
+        "indexados": 2000
+      },
+      {
+        "t": 4.38,
+        "indexados": 2000
+      },
+      {
+        "t": 4.51,
+        "indexados": 2104
+      },
+      {
+        "t": 4.64,
+        "indexados": 2344
+      },
+      {
+        "t": 4.75,
+        "indexados": 2344
+      },
+      {
+        "t": 4.88,
+        "indexados": 2344
+      },
+      {
+        "t": 4.99,
+        "indexados": 2344
+      },
+      {
+        "t": 5.1,
+        "indexados": 2344
+      },
+      {
+        "t": 5.22,
+        "indexados": 2344
+      },
+      {
+        "t": 5.33,
+        "indexados": 2344
+      },
+      {
+        "t": 5.44,
+        "indexados": 2344
+      },
+      {
+        "t": 5.55,
+        "indexados": 2344
+      },
+      {
+        "t": 5.67,
+        "indexados": 2716
+      },
+      {
+        "t": 7.29,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 11.58,
+        "indexados": 3100
+      },
+      {
+        "t": 12.6,
+        "indexados": 3100
+      },
+      {
+        "t": 13.61,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 18.09,
+        "indexados": 3100
+      },
+      {
+        "t": 19.12,
+        "indexados": 3100
+      },
+      {
+        "t": 23.4,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 26.33,
+        "indexados": 3100
+      },
+      {
+        "t": 26.65,
+        "indexados": 3100
+      },
+      {
+        "t": 26.96,
+        "indexados": 3100
+      },
+      {
+        "t": 27.28,
+        "indexados": 3100
+      },
+      {
+        "t": 27.59,
+        "indexados": 3100
+      },
+      {
+        "t": 27.9,
+        "indexados": 3100
+      },
+      {
+        "t": 28.21,
+        "indexados": 3100
+      },
+      {
+        "t": 28.52,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 30.96,
+        "indexados": 3100
+      },
+      {
+        "t": 31.28,
+        "indexados": 3100
+      },
+      {
+        "t": 31.59,
+        "indexados": 3100
+      },
+      {
+        "t": 31.91,
+        "indexados": 3100
+      },
+      {
+        "t": 32.24,
+        "indexados": 3100
+      },
+      {
+        "t": 32.55,
+        "indexados": 3100
+      },
+      {
+        "t": 32.86,
+        "indexados": 3100
+      },
+      {
+        "t": 33.18,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 36.1,
+        "indexados": 3100
+      },
+      {
+        "t": 36.41,
+        "indexados": 3100
+      },
+      {
+        "t": 36.73,
+        "indexados": 3100
+      },
+      {
+        "t": 37.04,
+        "indexados": 3100
+      },
+      {
+        "t": 37.35,
+        "indexados": 3100
+      },
+      {
+        "t": 37.66,
+        "indexados": 3100
+      },
+      {
+        "t": 37.97,
+        "indexados": 3100
+      },
+      {
+        "t": 38.28,
+        "indexados": 3100
+      },
+      {
+        "t": 38.61,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 41.23,
+        "indexados": 3100
+      },
+      {
+        "t": 41.53,
+        "indexados": 3100
+      },
+      {
+        "t": 41.84,
+        "indexados": 3100
+      },
+      {
+        "t": 42.25,
+        "indexados": 3100
+      },
+      {
+        "t": 42.59,
+        "indexados": 3100
+      },
+      {
+        "t": 42.9,
+        "indexados": 3100
+      },
+      {
+        "t": 43.22,
+        "indexados": 3100
+      },
+      {
+        "t": 43.58,
+        "indexados": 3100,
+        "lag": 1000
+      },
+      {
+        "t": 47.1,
+        "indexados": 3100
+      },
+      {
+        "t": 47.41,
+        "indexados": 3100
+      },
+      {
+        "t": 47.72,
+        "indexados": 3100
+      },
+      {
+        "t": 48.03,
+        "indexados": 3100
+      },
+      {
+        "t": 48.35,
+        "indexados": 3100
+      },
+      {
+        "t": 48.66,
+        "indexados": 3100
+      },
+      {
+        "t": 48.97,
+        "indexados": 3100
+      },
+      {
+        "t": 49.3,
+        "indexados": 3100,
+        "lag": 800
+      },
+      {
+        "t": 51.99,
+        "indexados": 3154
+      },
+      {
+        "t": 52.33,
+        "indexados": 3949
+      },
+      {
+        "t": 52.64,
+        "indexados": 3949
+      },
+      {
+        "t": 52.95,
+        "indexados": 3949
+      },
+      {
+        "t": 53.27,
+        "indexados": 3949
+      },
+      {
+        "t": 53.59,
+        "indexados": 4000
+      }
+    ]
+  },
+  "fase3_idempotencia": {
+    "republicados": 2000,
+    "contagem_antes": 4000,
+    "contagem_depois": 4000,
+    "versao_controle": 1,
+    "versao_reprocessado": 2
+  },
+  "limpeza": {
+    "removidos": 4000,
+    "acervo_depois": 104
+  }
+}

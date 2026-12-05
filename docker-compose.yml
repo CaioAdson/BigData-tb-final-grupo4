@@ -1,7 +1,6 @@
-# Infraestrutura base (Kafka KRaft, Elasticsearch, Redis, OpenLDAP) + API.
+
+# Infraestrutura base (Kafka KRaft, Elasticsearch, Redis, OpenLDAP, PostgreSQL) + API.
 # Modo desenvolvimento: Kafka/Elasticsearch em PLAINTEXT, so localhost.
-# Seguranca completa (Kerberos SASL/GSSAPI no Kafka + SPNEGO no Elasticsearch):
-#   docker compose -f docker-compose.yml -f docker-compose.kerberos.yml up -d   (ver docs/SEGURANCA.md)
 
 name: enade-search
 
@@ -10,7 +9,7 @@ services:
     image: apache/kafka:3.8.0
     container_name: enade-kafka
     ports:
-      - "29092:29092"   # acesso do host (producer/consumer rodando fora do Docker)
+      - "29092:29092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -63,7 +62,7 @@ services:
       - "9200:9200"
     environment:
       discovery.type: single-node
-      xpack.security.enabled: "false"   # sera habilitado com Kerberos na semana 4
+      xpack.security.enabled: "false"
       ES_JAVA_OPTS: ${ES_JAVA_OPTS}
       cluster.name: enade-cluster
     ulimits:
@@ -115,7 +114,7 @@ services:
     volumes:
       - redisinsight-data:/data
 
-  # ---- Pipeline de ingestao (semana 2). Perfil "pipeline": nao sobe com 'docker compose up' puro.
+  # Pipeline de ingestao
   consumidor:
     build: ./ingestao
     container_name: enade-consumidor
@@ -151,7 +150,7 @@ services:
         condition: service_completed_successfully
     restart: "no"
 
-  # ---- Autenticacao de usuarios (LDAP). Perfis = grupos cn=professores / cn=estudantes.
+  # Autenticacao LDAP
   ldap:
     image: osixia/openldap:1.5.0
     container_name: enade-ldap
@@ -162,10 +161,10 @@ services:
       LDAP_ORGANISATION: ENADE Search
       LDAP_DOMAIN: enade.local
       LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD}
-      LDAP_READONLY_USER: "true"          # conta de servico somente leitura usada pela API
+      LDAP_READONLY_USER: "true"
       LDAP_READONLY_USER_USERNAME: leitura
       LDAP_READONLY_USER_PASSWORD: ${LDAP_BIND_PASSWORD}
-      LDAP_TLS: "false"                   # laboratorio; em producao use LDAPS/StartTLS
+      LDAP_TLS: "false"
     volumes:
       - ldap-data:/var/lib/ldap
       - ldap-config:/etc/ldap/slapd.d
@@ -190,6 +189,25 @@ services:
       ldap:
         condition: service_healthy
 
+  # Banco persistente para tentativas e respostas dos estudantes
+  postgres:
+    image: postgres:16-alpine
+    container_name: enade-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   api:
     build: ./api
     container_name: enade-api
@@ -208,13 +226,18 @@ services:
       LDAP_URL: ldap://ldap:389
       LDAP_BIND_DN: cn=leitura,dc=enade,dc=local
       LDAP_BIND_PASSWORD: ${LDAP_BIND_PASSWORD}
-      CORS_ORIGENS: ${CORS_ORIGENS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174}
+      CORS_ORIGENS: ${CORS_ORIGENS:-http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174,http://localhost:5176,http://127.0.0.1:5176}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      LDAP_ADMIN_DN: ${LDAP_ADMIN_DN:-cn=admin,dc=enade,dc=local}
+      LDAP_ADMIN_PASSWORD: ${LDAP_ADMIN_PASSWORD}
     depends_on:
       elasticsearch:
         condition: service_healthy
       redis:
         condition: service_healthy
       ldap:
+        condition: service_healthy
+      postgres:
         condition: service_healthy
     restart: unless-stopped
 
@@ -225,6 +248,4 @@ volumes:
   redisinsight-data:
   ldap-data:
   ldap-config:
-
-
-
+  postgres-data:
