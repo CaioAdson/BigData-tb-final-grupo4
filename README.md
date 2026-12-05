@@ -1,118 +1,341 @@
-# ENADE Search: plataforma distribuida de busca (UniCatolica, Big Data, AP2)
+# ENADE Search — Plataforma Distribuída de Busca
 
-Equipe: Caio Adson Oliveira Pimentel, Maria Ingrid
+Projeto acadêmico desenvolvido para a disciplina de **Big Data — AP2**, na UniCatólica.
 
-## Subir o ambiente
+A plataforma permite consultar questões oficiais do ENADE, pesquisar por área e edição, montar simulados e acompanhar o desempenho dos estudantes.
+
+**Equipe:** Caio Adson Oliveira Pimentel e Maria Ingrid.
+
+## 1. Funcionalidades
+
+- Autenticação de usuários por LDAP.
+- Identificação automática dos perfis de professor e estudante.
+- Consulta e pesquisa de questões do ENADE.
+- Filtros por área, ano, tipo de prova e tipo de questão.
+- Carrinho de questões com armazenamento no Redis.
+- Exportação de simulados em PDF e JSON.
+- Acesso ao gabarito conforme as permissões do perfil.
+- Registro e consulta do histórico de tentativas.
+- Painel do professor com informações sobre os estudantes.
+- Busca de questões utilizando Elasticsearch.
+
+## 2. Requisitos
+
+- Docker e Docker Compose v2.
+- Node.js e npm para executar o frontend.
+- Aproximadamente 4 GB de RAM livres.
+
+No Linux, caso o Elasticsearch não inicie, execute:
+
 ```bash
-cp .env.example .env        # edite REDIS_PASSWORD
-docker compose up -d
-./scripts/smoke_test.sh
+sudo sysctl -w vm.max_map_count=262144
 ```
-Requisitos: Docker + Compose v2, ~4 GB de RAM livres. No Linux, se o Elasticsearch cair:
-`sudo sysctl -w vm.max_map_count=262144`.
 
-| Servico | URL / porta |
+## 3. Como iniciar o ambiente
+
+Clone o repositório e entre na pasta do projeto.
+
+```bash
+git clone https://github.com/CaioAdson/BigData-tb-final-grupo4.git
+cd BigData-tb-final-grupo4
+```
+
+Crie o arquivo `.env` a partir do exemplo:
+
+```bash
+cp .env.example .env
+```
+
+No Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Edite o `.env` e configure as senhas necessárias, incluindo a senha do Redis e as senhas dos usuários de demonstração.
+
+Suba os serviços:
+
+```bash
+docker compose up -d
+```
+
+Para conferir os serviços:
+
+```bash
+docker compose ps
+```
+
+Para verificar a API:
+
+```bash
+curl http://localhost:8001/api/health
+```
+
+## 4. Acessar o sistema
+
+### Frontend
+
+Em outro terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Acesse:
+
+http://localhost:5173
+
+### API
+
+- Swagger: http://localhost:8001/docs
+- ReDoc: http://localhost:8001/redoc
+- Health check: http://localhost:8001/api/health
+
+## 5. Usuários de demonstração
+
+O projeto disponibiliza dois usuários de teste, criados no LDAP pelo serviço `ldap-init`.
+
+| Usuário | Perfil | Senha de demonstração |
+|---|---|---|
+| `prof.demo` | Professor | `admin123` |
+| `aluno.demo` | Estudante | `admin123` |
+
+Se os serviços já estiverem em execução, recrie o serviço de inicialização do LDAP para aplicar as credenciais:
+
+```bash
+docker compose up -d --build ldap-init
+```
+
+Caso o ambiente já tenha usuários cadastrados, verifique se o processo de inicialização atualiza as senhas existentes. Se necessário, recrie o ambiente LDAP de desenvolvimento seguindo as instruções de segurança do projeto.
+
+Essas credenciais são destinadas exclusivamente a testes locais. Não utilize os usuários de demonstração em produção.
+
+### Diferenças entre os perfis
+
+**Professor**
+- Consultar questões.
+- Adicionar questões ao carrinho.
+- Montar e exportar simulados.
+- Consultar o gabarito.
+- Visualizar informações e desempenho dos estudantes.
+
+**Estudante**
+- Consultar questões.
+- Adicionar questões ao carrinho.
+- Montar e exportar simulados.
+- Realizar tentativas.
+- Consultar o próprio histórico.
+
+## 6. Serviços e portas
+
+| Serviço | Endereço |
 |---|---|
-| Kafka (host) | localhost:29092 |
+| Frontend | http://localhost:5173 |
+| API FastAPI | http://localhost:8001 |
+| Swagger | http://localhost:8001/docs |
+| Kafka | localhost:29092 |
 | Elasticsearch | http://localhost:9200 |
 | Kibana | http://localhost:5601 |
 | Redis | localhost:6379 |
-| Redis Insight | http://localhost:5540 (host: `redis`, porta 6379) |
+| Redis Insight | http://localhost:5540 |
+| LDAP | localhost:389 |
 
-## Pipeline de ingestao (semana 2)
+No Redis Insight, utilize `redis` como host e `6379` como porta quando estiver conectado à rede Docker.
+
+## 7. Pipeline de ingestão
+
+O pipeline utiliza Kafka para o transporte das questões e Elasticsearch para indexação e pesquisa.
+
+### Subir infraestrutura e consumidor
+
 ```bash
-# 1) infraestrutura + consumidor (cria o indice sozinho)
 docker compose up -d
 docker compose up -d --build consumidor
+```
 
-# 2) teste rapido com PDFs SINTETICOS (ja em data/demo, nao sao dados do ENADE)
+### Testar com PDFs sintéticos
+
+Os arquivos de demonstração ficam em `data/demo` e não representam dados oficiais do ENADE.
+
+```bash
 docker compose run --rm --build produtor --manifest /data/demo/manifest.csv
 ./scripts/verificar_pipeline.sh
-curl "localhost:9200/enade-questoes/_search?q=etica&pretty"
+```
 
-# 3) acervo real: coloque os PDFs em data/raw/, copie data/manifest.exemplo.csv para data/manifest.csv
+Consultar o índice:
+
+```bash
+curl "http://localhost:9200/enade-questoes/_search?q=etica&pretty"
+```
+
+### Ingestão do acervo real
+
+Coloque os PDFs em `data/raw/` e copie o manifesto de exemplo:
+
+```bash
+cp data/manifest.exemplo.csv data/manifest.csv
+```
+
+Depois execute:
+
+```bash
 docker compose run --rm produtor --manifest /data/manifest.csv
 ```
-Extrair sem Kafka (para inspecionar/validar): `cd ingestao && pip install -r requirements.txt &&
-python -m enade.produtor --manifest ../data/manifest.csv --dry-run --saida extraidas.jsonl`
 
-Testes unitarios: `cd ingestao && pip install -r requirements-dev.txt && python -m unittest discover -s tests -t .`
+### Extração sem Kafka
 
-## API (FastAPI) - http://localhost:8001/docs
-```bash
-docker compose up -d                       # Elasticsearch, Redis, Kafka, LDAP (+ seed) e API
-docker compose up -d --build api ldap-init # apos mudar a API ou o seed do LDAP
-curl localhost:8001/api/health
-```
-- Swagger: http://localhost:8001/docs (botao **Authorize** aceita o token do login) e http://localhost:8001/redoc
-- Contrato completo para o frontend (rotas, parametros, respostas, erros, perfis): [`docs/API.md`](docs/API.md)
-- Exemplos JSON reais (dados simulados para o frontend): [`api/exemplos/`](api/exemplos)
-- Seguranca (LDAP, perfis, Kerberos): [`docs/SEGURANCA.md`](docs/SEGURANCA.md)
-
-Usuarios de demonstracao criados no LDAP pelo `ldap-init` (senhas definidas no seu `.env`):
-
-| Login | Perfil | Senha |
-|---|---|---|
-| `prof.demo` | professor | `LDAP_SENHA_PROFESSOR_DEMO` |
-| `aluno.demo` | estudante | `LDAP_SENHA_ESTUDANTE_DEMO` |
+Para inspecionar e validar os documentos antes da ingestão:
 
 ```bash
-TOKEN=$(curl -s localhost:8001/api/auth/login -H 'Content-Type: application/json'   -d '{"usuario":"prof.demo","senha":"<LDAP_SENHA_PROFESSOR_DEMO>"}' | python -c "import sys,json;print(json.load(sys.stdin)['access_token'])")
-curl -s "localhost:8001/api/questoes?q=algoritmos&area=Computa%C3%A7%C3%A3o&ano=2021" -H "Authorization: Bearer $TOKEN"
-curl -s -X POST localhost:8001/api/carrinho/questoes -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -d '{"id":"sistemas-de-informacao-demo-2021-ce-004"}'
-curl -s "localhost:8001/api/carrinho/exportar?formato=pdf" -H "Authorization: Bearer $TOKEN" -o simulado.pdf
+cd ingestao
+pip install -r requirements.txt
+python -m enade.produtor --manifest ../data/manifest.csv --dry-run --saida extraidas.jsonl
 ```
 
-### Variaveis de ambiente da API
-| Variavel | Padrao | Descricao |
+### Testes unitários da ingestão
+
+```bash
+cd ingestao
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests -t .
+```
+
+## 8. API e autenticação
+
+A API utiliza FastAPI, Redis e LDAP.
+
+O login é realizado por:
+
+```http
+POST /api/auth/login
+```
+
+Exemplo de requisição:
+
+```json
+{
+  "usuario": "prof.demo",
+  "senha": "ProfessorDemo2026!"
+}
+```
+
+Após a autenticação, a API retorna um token de sessão. Nas demais requisições, envie:
+
+```http
+Authorization: Bearer <access_token>
+```
+
+O perfil é identificado pelo grupo LDAP:
+
+- `cn=professores` → `professor`
+- `cn=estudantes` → `estudante`
+
+A sessão fica armazenada no Redis e expira após o período de inatividade configurado em `SESSAO_TTL`.
+
+Documentação complementar:
+
+- [Contrato da API](docs/API.md)
+- [Exemplos JSON](api/exemplos/)
+- [Documentação de segurança](docs/SEGURANCA.md)
+- [Arquitetura do projeto](docs/ARQUITETURA.md)
+
+## 9. Variáveis de ambiente
+
+As principais variáveis utilizadas pela API estão descritas abaixo.
+
+| Variável | Padrão | Descrição |
 |---|---|---|
 | `ES_URL` | `http://localhost:9200` | URL do Elasticsearch |
-| `ES_INDEX` | `enade-questoes` | indice das questoes |
-| `ES_TIMEOUT` | `10` | timeout (s) das consultas |
-| `ES_AUTH` | `nenhuma` | `nenhuma` ou `kerberos` (autenticacao mutua SPNEGO) |
-| `ES_KERBEROS_SERVICO` | `HTTP@elasticsearch` | servico Kerberos do Elasticsearch |
-| `ES_KERBEROS_PRINCIPAL` | - | principal da API (ex.: `api@ENADE.LOCAL`) |
-| `ES_KERBEROS_KEYTAB` | - | keytab da API (ex.: `/keytabs/api.keytab`) |
-| `REDIS_URL` | `redis://localhost:6379/0` | Redis (cache, sessoes, carrinho) |
-| `REDIS_PASSWORD` | - | senha do Redis (**segredo**, so no `.env`) |
-| `CACHE_TTL` | `300` | validade (s) das consultas em cache |
-| `SESSAO_TTL` | `3600` | inatividade (s) ate a sessao e o carrinho expirarem |
-| `CARRINHO_MAX` | `100` | maximo de questoes por carrinho |
-| `LDAP_URL` | `ldap://localhost:389` | servidor LDAP |
-| `LDAP_BIND_DN` | - | conta de servico para buscar usuarios (vazio = bind anonimo) |
-| `LDAP_BIND_PASSWORD` | - | senha da conta de servico (**segredo**) |
-| `LDAP_USUARIOS_DN` | `ou=usuarios,dc=enade,dc=local` | base de busca de usuarios |
-| `LDAP_GRUPOS_DN` | `ou=grupos,dc=enade,dc=local` | base dos grupos |
-| `LDAP_ATRIBUTO_USUARIO` | `uid` | atributo do login |
-| `LDAP_GRUPO_PROFESSOR` / `LDAP_GRUPO_ESTUDANTE` | `professores` / `estudantes` | grupos que definem o perfil |
-| `LDAP_TIMEOUT` | `5` | timeout (s) do LDAP |
-| `LOGIN_MAX_FALHAS` / `LOGIN_JANELA_BLOQUEIO` | `5` / `300` | bloqueio temporario apos senhas erradas |
-| `CORS_ORIGENS` | localhost:5173/5174 | origens do frontend, separadas por virgula |
+| `ES_INDEX` | `enade-questoes` | Índice das questões |
+| `ES_TIMEOUT` | `10` | Timeout das consultas |
+| `ES_AUTH` | `nenhuma` | Autenticação do Elasticsearch |
+| `REDIS_URL` | `redis://localhost:6379/0` | Conexão com Redis |
+| `REDIS_PASSWORD` | — | Senha do Redis |
+| `CACHE_TTL` | `300` | Validade do cache |
+| `SESSAO_TTL` | `3600` | Expiração da sessão |
+| `CARRINHO_MAX` | `100` | Limite de questões no carrinho |
+| `LDAP_URL` | `ldap://localhost:389` | Servidor LDAP |
+| `LDAP_USUARIOS_DN` | `ou=usuarios,dc=enade,dc=local` | Base dos usuários |
+| `LDAP_GRUPOS_DN` | `ou=grupos,dc=enade,dc=local` | Base dos grupos |
+| `LDAP_ATRIBUTO_USUARIO` | `uid` | Atributo de login |
+| `LDAP_TIMEOUT` | `5` | Timeout do LDAP |
+| `LOGIN_MAX_FALHAS` | `5` | Tentativas antes do bloqueio |
+| `LOGIN_JANELA_BLOQUEIO` | `300` | Duração do bloqueio |
+| `CORS_ORIGENS` | `localhost:5173/5174` | Origens autorizadas do frontend |
 
-Variaveis so do `docker-compose` (todas no `.env`, nunca versionadas): `LDAP_ADMIN_PASSWORD`,
-`LDAP_SENHA_PROFESSOR_DEMO`, `LDAP_SENHA_ESTUDANTE_DEMO`, `KRB5_MASTER_PASSWORD`, `ELASTIC_PASSWORD`.
+Outras variáveis utilizadas pelo Docker Compose incluem:
 
-### Testes da API
+- `LDAP_ADMIN_PASSWORD`
+- `LDAP_BIND_PASSWORD`
+- `LDAP_SENHA_PROFESSOR_DEMO`
+- `LDAP_SENHA_ESTUDANTE_DEMO`
+- `KRB5_MASTER_PASSWORD`
+- `ELASTIC_PASSWORD`
+
+**Nunca coloque senhas reais, tokens ou outros segredos no Git.** O arquivo `.env` deve permanecer ignorado pelo Git.
+
+## 10. Testes da API
+
+Instale as dependências de desenvolvimento:
+
 ```bash
-cd api && pip install -r requirements-dev.txt
-python -m pytest                      # unitarios: Elasticsearch/LDAP simulados + fakeredis
-python gerar_exemplos.py              # regenera api/exemplos/ se o contrato mudar
-
-# integracao com servicos reais (relevancia PT-BR, Redis, LDAP): defina as URLs de teste
-ES_TEST_URL=http://localhost:9200 REDIS_TEST_URL=redis://:<senha>@localhost:6379/15 LDAP_TEST_URL=ldap://localhost:389 LDAP_TEST_BIND_DN=cn=leitura,dc=enade,dc=local LDAP_TEST_BIND_PASSWORD=<...> LDAP_TEST_SENHA_PROFESSOR=<...> LDAP_TEST_SENHA_ESTUDANTE=<...> python -m pytest tests/test_integracao.py
-
-./scripts/teste_kerberos.sh           # ponta a ponta com Kerberos (Kafka + Elasticsearch + API)
+cd api
+pip install -r requirements-dev.txt
 ```
 
-## Estrutura
-- `docker-compose.yml`: infraestrutura
-- `docs/ARQUITETURA.md`: decisoes de topologia e de extracao (base do relatorio)
-- `api/`: API FastAPI (`app/`), testes (`tests/`) e exemplos JSON do contrato (`exemplos/`)
-- `infra/`: seed do LDAP e KDC/configuracao Kerberos
-- `ingestao/`: extrator, produtor, consumidor, definicao do indice e testes
-- `data/`: manifesto e PDFs (`raw/` nao e versionado; `demo/` e sintetico)
-- `scripts/`: utilitarios
+Execute os testes:
 
-## Seguranca no Git
-Nenhum segredo e versionado: use `.env` (ignorado) e mantenha `.env.example` sem valores reais.
-Keytabs Kerberos sao gerados pelo KDC em `secrets/keytabs/` (ignorado pelo Git).
+```bash
+python -m pytest
+```
+
+Para regenerar os exemplos utilizados pelo frontend:
+
+```bash
+python gerar_exemplos.py
+```
+
+Para testes de integração com serviços reais, configure as variáveis de ambiente de teste conforme a documentação dos testes.
+
+O teste ponta a ponta com Kerberos pode ser executado com:
+
+```bash
+./scripts/teste_kerberos.sh
+```
+
+## 11. Estrutura do projeto
+
+```text
+BigData-tb-final-grupo4/
+├── api/
+│   ├── app/
+│   ├── exemplos/
+│   └── tests/
+├── data/
+│   ├── demo/
+│   └── raw/
+├── docs/
+│   └── experimentos/
+├── frontend/
+│   └── src/
+├── infra/
+├── ingestao/
+├── scripts/
+├── docker-compose.yml
+└── README.md
+```
+
+- `api/`: API REST desenvolvida com FastAPI.
+- `frontend/`: interface desenvolvida com React e Vite.
+- `data/`: manifestos e documentos utilizados na ingestão.
+- `docs/`: documentação, arquitetura e resultados experimentais.
+- `infra/`: configuração do LDAP e Kerberos.
+- `ingestao/`: extração, produção, consumo e indexação de questões.
+- `scripts/`: scripts de inicialização, testes e validação.
+
+---
+
+**ENADE Search — Projeto de Big Data | UniCatólica**
