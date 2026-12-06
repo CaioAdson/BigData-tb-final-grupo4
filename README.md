@@ -7,8 +7,8 @@ A plataforma permite consultar questões oficiais do ENADE, pesquisar por área 
 Link do Video: https://drive.google.com/file/d/1NzBuOpyxEMnatLG-7AlmARsF6hHvLm0O/view?usp=sharing
 
 **Equipe:** 
-Nome: Caio Adson Oliveira Pimentel
-Nome: Maria Ingrid Silva Silveira
+Caio Adson Oliveira Pimentel e 
+Maria Ingrid Silva Silveira
 
 ## 1. Funcionalidades
 
