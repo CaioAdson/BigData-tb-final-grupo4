@@ -4,7 +4,11 @@ Projeto acadêmico desenvolvido para a disciplina de **Big Data — AP2**, na Un
 
 A plataforma permite consultar questões oficiais do ENADE, pesquisar por área e edição, montar simulados e acompanhar o desempenho dos estudantes.
 
-**Equipe:** Caio Adson Oliveira Pimentel e Maria Ingrid.
+Link do Video: https://drive.google.com/file/d/1NzBuOpyxEMnatLG-7AlmARsF6hHvLm0O/view?usp=sharing
+
+**Equipe:** 
+Nome: Caio Adson Oliveira Pimentel
+Nome: Maria Ingrid Silva Silveira
 
 ## 1. Funcionalidades
 
