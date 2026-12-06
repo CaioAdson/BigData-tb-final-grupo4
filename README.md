@@ -4,8 +4,8 @@ Projeto acadêmico desenvolvido para a disciplina de **Big Data — AP2**, na Un
 
 A plataforma permite consultar questões oficiais do ENADE, pesquisar por área e edição, montar simulados e acompanhar o desempenho dos estudantes.
 
-Link do Video: https://drive.google.com/file/d/1NzBuOpyxEMnatLG-7AlmARsF6hHvLm0O/view?usp=sharing
-Link do Relatório: https://drive.google.com/file/d/1bURfA_hF1xd2hh68Sb9DOVTr5HiEDmmo/view?usp=sharing
+- Link do Video: https://drive.google.com/file/d/1NzBuOpyxEMnatLG-7AlmARsF6hHvLm0O/view?usp=sharing
+- Link do Relatório: https://drive.google.com/file/d/1bURfA_hF1xd2hh68Sb9DOVTr5HiEDmmo/view?usp=sharing
 
 **Equipe:** 
 Caio Adson Oliveira Pimentel e 
